@@ -1,0 +1,36 @@
+{
+  "_rules": [
+    "Add a row BEFORE running a test. Never delete rows.",
+    "Every row counts toward the deflated-Sharpe trial count.",
+    "The default (trial 1) was fixed before any data was downloaded."
+  ],
+  "untracked_prior_trials": 0,
+  "trials": [
+    {
+      "id": 1,
+      "date": "2026-11-27",
+      "name": "default",
+      "hypothesis": "Cross-sectional + absolute momentum on country/sector ETFs, vol-capped, beats an equal-weight universe and has a shallower drawdown than SPY.",
+      "params": "lb 3/6/12m, sma200, top5, buffer3, vol cap 12%, monthly, 10bps",
+      "status": "PARTLY REJECTED: lags EW universe on return (-1.3%/yr) but beats it on Sharpe (0.44 vs 0.36) and drawdown (-16% vs -59%). Run 2026-11-27: CAGR 6.1%, Sharpe 0.44, maxDD -16% (SPY 7.9% / 0.39 / -55%); vs same-vol SPY +0.7%/yr (90% CI -1.9..+3.2); DSR 0.947"
+    },
+    {
+      "id": 2,
+      "date": "2026-11-27",
+      "name": "robustness-grid",
+      "hypothesis": "Results are not a knife-edge: the default should sit near the middle of a 54-variant grid (3 lookback sets x 2 SMAs x 3 k x 3 vol caps).",
+      "params": "see config.robustness_grid()",
+      "counts_as_trials": 54,
+      "status": "run 2026-11-27: Sharpe 0.35-0.53, default at 41st pct; k=7 better in every lookback/SMA/vol cell"
+    },
+    {
+      "id": 3,
+      "date": "2026-11-27",
+      "name": "k7-candidate",
+      "hypothesis": "More slots (k=7) improves Sharpe and drawdown. Seen in the grid, so NOT adopted: needs 24 months of forward record (shadow) before it may replace the default.",
+      "params": "default with top_k=7",
+      "counts_as_trials": 0,
+      "status": "proposed (already counted in grid)"
+    }
+  ]
+}
