@@ -146,7 +146,7 @@ def flags(r, tail):
     if (r.get("accruals") or 0) > 0.08:
         f.append(("bad", "Weak cash conversion"))
     if (r.get("stale_days") or 0) > 150:
-        f.append(("warn", "Stale filings"))
+        f.append(("warn", f"SEC data ends {r.get('eps_period_end')}"))
     if (r.get("fscore") or 0) >= 8:
         f.append(("good", f"F-score {int(r['fscore'])}"))
     if r.get("eps_derived"):

@@ -47,6 +47,41 @@ with about half the drawdown of SPY at the same volatility. The return edge at t
 volatility (+0.7%/yr) isn't statistically significant. The deflated Sharpe is 0.947,
 just under the 0.95 bar. The default sits mid-pack in the grid (Sharpe 0.35–0.53).
 
+## Stock Lab (stock picking)
+
+```
+python -m acrs2.stocks       # -> ../ACRS2_Stocks.html (first run ~10 min: 503 SEC filings + prices + splits)
+```
+
+The rotation board shows where money is flowing. The Stock Lab picks stocks inside that.
+
+- **Universe:** today's S&P 500. **Fundamentals:** SEC EDGAR company facts, used only once
+  *filed*, so restatements never leak backward. **Prices:** Yahoo end-of-day.
+- **Per stock:** P/E, PEG, PEGY, EV/EBIT, P/S, P/B, FCF yield, dividend yield, shareholder yield,
+  EPS and revenue growth (1y/3y), ROE, margins, debt/equity, interest cover, accruals, dilution,
+  Piotroski F-score, 12-1 month momentum, strength vs its sector ETF, 200-day, 52-week high.
+- **Four pillars** (Value, Quality, Growth, Momentum), each a percentile *within the stock's sector*.
+  Composite = their average.
+- **Flags:** PEGY < 1, value-trap risk, loss-making, diluting, high leverage, weak cash conversion,
+  derived EPS, SEC data lag, and the sector's status on the rotation board.
+- **Screens:** growth at a fair price, quality compounders, deep value (not a trap),
+  momentum + sector tailwind, dividend income.
+
+Data handling that matters:
+- Per-share numbers filed before a stock split are restated to the post-split basis.
+- Quarters are derived from year-to-date figures when a filer doesn't report each quarter
+  separately (Q2 = H1 − Q1, and so on). This includes 16-week retail first quarters.
+- When there's no EPS tag, EPS is derived as net income ÷ weighted diluted shares, and flagged.
+  Multi-class firms without that share count (Visa, Berkshire) show n/a rather than a wrong number.
+- Successor registrants are merged with their predecessor (`screen.PREDECESSOR`, e.g. XOM).
+- Growth used in PEG/PEGY is capped at 50%/yr. The raw growth rate is still shown.
+- SEC's structured-data API lags some filers (mostly utilities, plus C, FDX). Those stocks are
+  flagged "SEC data ends …".
+
+**Not yet done:** the composite score is a ranking, not a tested return forecast. Next steps:
+a point-in-time backtest using historical index membership, and forward estimates, which need
+a paid data feed.
+
 ## Forward record
 
 The rules were frozen on 2026-11-27 (`config.FREEZE`). Each month-end signal after that is

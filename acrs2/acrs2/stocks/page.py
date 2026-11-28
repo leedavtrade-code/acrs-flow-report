@@ -190,7 +190,7 @@ def render(B, rotation):
 
 <section><h2>What the numbers mean</h2><dl class="def">
 <dt>P/E</dt><dd>Price ÷ diluted EPS over the last four reported quarters.</dd>
-<dt>PEG</dt><dd>P/E ÷ EPS growth in percent. Growth is the 3-year compound annual growth of trailing EPS. Below 1 means the price is low relative to growth (Peter Lynch's rule of thumb).</dd>
+<dt>PEG</dt><dd>P/E ÷ EPS growth in percent. Growth is the 3-year compound annual growth of trailing EPS, capped at 50%/yr, because growth off a tiny base year explodes and doesn't persist. Below 1 means the price is low relative to growth (Peter Lynch's rule of thumb).</dd>
 <dt>PEGY</dt><dd>P/E ÷ (growth % + dividend yield %). It credits dividend payers, which a plain PEG ignores. Below 1 is attractive. It needs positive earnings and positive growth plus yield.</dd>
 <dt>EV/EBIT</dt><dd>(Market cap + debt − cash) ÷ operating income. It is capital-structure neutral, so it compares a leveraged company fairly with a cash-rich one. Not shown for financials.</dd>
 <dt>FCF yield</dt><dd>(Operating cash flow − capex) ÷ market cap. Cash the business actually generates per dollar of price.</dd>

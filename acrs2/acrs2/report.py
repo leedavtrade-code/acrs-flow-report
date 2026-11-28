@@ -395,7 +395,7 @@ def render(R):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ACRS2 Flow Report</title><style>{CSS}</style></head><body><main>
 <h1>ACRS2 · Flow Report</h1>
-<div class="sub">Data as of the {as_of} close · Yahoo end-of-day, total return · rebuilt by <code>python -m acrs2</code> · not investment advice</div>
+<div class="sub">Data as of the {as_of} close · Yahoo end-of-day, total return · rebuilt by <code>python -m acrs2</code> · not investment advice · <a href="ACRS2_Stocks.html">stock lab →</a></div>
 
 <div class="verdict"><p>{v1}</p><p>{v2}</p><p>{v3}</p><p>{v4}</p></div>
 <div class="kpis">{kpi_html}</div>

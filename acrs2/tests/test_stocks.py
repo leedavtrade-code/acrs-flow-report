@@ -90,6 +90,15 @@ class Adjustments(unittest.TestCase):
         self.assertAlmostEqual(m["pe"], 5.0)
 
 
+class Shares(unittest.TestCase):
+    def test_ytd_share_averages_not_differenced(self):
+        rows = [q("2025-01-01", "2025-03-31", 100, "2025-04-30"),
+                q("2025-01-01", "2025-06-30", 99, "2025-07-30"),
+                q("2025-04-01", "2025-06-30", 98, "2025-07-30")]
+        facts = {"shares_diluted": {"WeightedAverageNumberOfDilutedSharesOutstanding": rows}}
+        self.assertEqual(F.share_counts(facts, date(2025, 8, 1)), [(date(2025, 3, 31), 100), (date(2025, 6, 30), 98)])
+
+
 class Ratios(unittest.TestCase):
     def test_pe_peg_pegy(self):
         # TTM EPS 1.0 three years before, 2.0 now -> CAGR 26%; price 50 -> P/E 25
@@ -106,6 +115,13 @@ class Ratios(unittest.TestCase):
         self.assertAlmostEqual(m["div_yield"], 0.02)
         self.assertAlmostEqual(m["peg"], 25 / (g * 100), places=6)
         self.assertAlmostEqual(m["pegy"], 25 / (g * 100 + 2), places=6)
+
+    def test_growth_cap_in_peg(self):
+        eps = [0.01] * 4 + [0.3] * 4 + [0.4] * 4 + [0.5] * 4     # tiny base year
+        facts = {"facts": {"eps": {"EarningsPerShareDiluted": company(eps)}}}
+        m = F.metrics(facts, 50.0, date(2025, 3, 1))
+        self.assertGreater(m["eps_g3"], 0.5)          # raw CAGR ~268%, above the cap
+        self.assertAlmostEqual(m["peg"], 25 / 50, places=6)
 
     def test_no_pe_when_loss(self):
         facts = {"facts": {"eps": {"EarningsPerShareDiluted": company([-0.1] * 8)}}}

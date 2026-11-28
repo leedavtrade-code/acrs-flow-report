@@ -77,9 +77,9 @@ def quarterly(facts, metric, asof):
             continue
         s0, e0 = _d(start), _d(end)
         days = (e0 - s0).days
-        if 80 <= days <= 100:
+        if 80 <= days <= 115:          # 13-week quarters, and 16-week retail first quarters
             q[e0] = val
-        for k, (lo, hi) in enumerate([(80, 100), (170, 195), (260, 290), (350, 380)], start=1):
+        for k, (lo, hi) in enumerate([(80, 115), (170, 200), (255, 290), (350, 380)], start=1):
             if lo <= days <= hi:
                 by_start.setdefault(s0, {})[k] = (e0, val)
 
@@ -106,6 +106,20 @@ def quarterly(facts, metric, asof):
         else:
             clean.append((e, v))
     return clean
+
+
+def share_counts(facts, asof):
+    """Weighted diluted share counts [(end, shares)]. Averages are not additive, so
+    year-to-date figures are used as-is (shortest period wins for each end date)."""
+    rows = _rows(facts, "shares_diluted", asof)
+    best = {}
+    for (start, end), val in rows.items():
+        if start is None or not val or val <= 0:
+            continue
+        e0, days = _d(end), (_d(end) - _d(start)).days
+        if e0 not in best or days < best[e0][0]:
+            best[e0] = (days, val)
+    return sorted((e, v) for e, (d, v) in best.items())
 
 
 def ttm_series(facts, metric, asof):
@@ -173,6 +187,7 @@ def _cagr(now, then, years):
 
 
 FINANCIAL_SECTORS = {"Financials", "Real Estate"}
+GROWTH_CAP = 0.50
 
 
 def metrics(facts, price, asof, sector=""):
@@ -184,8 +199,10 @@ def metrics(facts, price, asof, sector=""):
     ni_end, _ni = ttm(f, "net_income", asof)
     derived = False
     if ni_end is not None and (eps_end is None or (ni_end - eps_end).days > 120):
-        sh_now = quarterly(f, "shares_diluted", asof)
-        sh_now = sh_now[-1][1] if sh_now else instant(f, "shares_out", asof)[1]
+        # Only the weighted diluted count is trusted here: cover-page counts are per share
+        # class (Visa, Berkshire) and would give a meaningless EPS.
+        sh_q = share_counts(f, asof)
+        sh_now = sh_q[-1][1] if sh_q and abs((sh_q[-1][0] - ni_end).days) <= 120 else None
         if sh_now:
             eps_end, eps, derived = ni_end, _ni / sh_now, True
     if eps_end is None:
@@ -211,7 +228,7 @@ def metrics(facts, price, asof, sector=""):
     dps = g("dps")
     divpaid = g("dividends_paid")
     buyb = g("buybacks") or 0.0
-    q_sh = quarterly(f, "shares_diluted", asof)
+    q_sh = share_counts(f, asof)
     shares = q_sh[-1][1] if q_sh else gi("shares_out")
     shares1 = None
     if q_sh:
@@ -234,7 +251,9 @@ def metrics(facts, price, asof, sector=""):
     pe = _div(price, eps) if eps and eps > 0 else None
     eg3 = _cagr(eps, eps3, 3)
     eg1 = _div(eps - eps1, abs(eps1)) if eps is not None and eps1 not in (None, 0) else None
-    growth_pct = eg3 * 100 if eg3 is not None else None
+    # Lynch's own caveat: growth above ~50%/yr does not persist, and a tiny base year
+    # makes the CAGR explode. Cap the growth used in PEG/PEGY (the raw CAGR is still shown).
+    growth_pct = min(eg3, GROWTH_CAP) * 100 if eg3 is not None else None
     peg = _div(pe, growth_pct) if pe and growth_pct and growth_pct > 0 else None
     pegy = (_div(pe, growth_pct + dy * 100) if pe and growth_pct is not None and growth_pct + dy * 100 > 0
             else None)
