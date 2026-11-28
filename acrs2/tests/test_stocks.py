@@ -1,0 +1,99 @@
+import unittest
+from datetime import date
+
+import pandas as pd
+
+from acrs2.stocks import fundamentals as F, screen
+
+
+def q(start, end, val, filed, form="10-Q"):
+    return [start, end, val, filed, form]
+
+
+def company(eps_q, filed_lag_days=30):
+    """Quarterly EPS rows for consecutive calendar quarters starting 2021Q1."""
+    rows = []
+    starts = pd.date_range("2021-01-01", periods=len(eps_q), freq="QS")
+    for s, v in zip(starts, eps_q):
+        e = (s + pd.offsets.QuarterEnd(0))
+        filed = (e + pd.Timedelta(days=filed_lag_days)).date().isoformat()
+        rows.append(q(s.date().isoformat(), e.date().isoformat(), v, filed))
+    return rows
+
+
+class PointInTime(unittest.TestCase):
+    def test_restatement_filed_later_is_ignored(self):
+        facts = {"eps": {"EarningsPerShareDiluted": [
+            q("2024-01-01", "2024-03-31", 1.0, "2024-04-30"),
+            q("2024-01-01", "2024-03-31", 0.5, "2025-04-30"),   # restated a year later
+        ]}}
+        before = F.quarterly(facts, "eps", date(2024, 12, 31))
+        after = F.quarterly(facts, "eps", date(2025, 6, 1))
+        self.assertEqual(before[-1][1], 1.0)
+        self.assertEqual(after[-1][1], 0.5)
+
+    def test_unfiled_quarter_invisible(self):
+        facts = {"eps": {"EarningsPerShareDiluted": company([1, 1, 1, 1, 2])}}
+        # Q1 2022 ends 2022-03-31, filed 2022-04-30
+        self.assertEqual(F.ttm(facts, "eps", date(2022, 4, 29))[1], 4)
+        self.assertEqual(F.ttm(facts, "eps", date(2022, 4, 30))[1], 5)
+
+    def test_q4_derived_from_annual(self):
+        rows = [q("2023-01-01", "2023-03-31", 1, "2023-04-30"),
+                q("2023-04-01", "2023-06-30", 1, "2023-07-30"),
+                q("2023-07-01", "2023-09-30", 1, "2023-10-30"),
+                q("2023-01-01", "2023-12-31", 5, "2024-02-15", "10-K")]
+        facts = {"eps": {"EarningsPerShareDiluted": rows}}
+        qs = F.quarterly(facts, "eps", date(2024, 3, 1))
+        self.assertEqual(len(qs), 4)
+        self.assertAlmostEqual(qs[-1][1], 2)
+        self.assertAlmostEqual(F.ttm(facts, "eps", date(2024, 3, 1))[1], 5)
+
+    def test_multiclass_cover_shares_summed(self):
+        facts = {"shares_out": {"dei:EntityCommonStockSharesOutstanding": [
+            [None, "2024-04-20", 100, "2024-04-25", "10-Q"],
+            [None, "2024-04-20", 50, "2024-04-25", "10-Q"]]}}
+        self.assertEqual(F.instant(facts, "shares_out", date(2024, 5, 1))[1], 150)
+
+
+class Ratios(unittest.TestCase):
+    def test_pe_peg_pegy(self):
+        # TTM EPS 1.0 three years before, 2.0 now -> CAGR 26%; price 50 -> P/E 25
+        eps = [0.25] * 4 + [0.3] * 4 + [0.4] * 4 + [0.5] * 4
+        facts = {"facts": {
+            "eps": {"EarningsPerShareDiluted": company(eps)},
+            "dps": {"CommonStockDividendsPerShareDeclared": company([0.25] * 16)},
+        }}
+        m = F.metrics(facts, 50.0, date(2025, 3, 1))
+        self.assertAlmostEqual(m["eps"], 2.0)
+        self.assertAlmostEqual(m["pe"], 25.0)
+        g = 2 ** (1 / 3) - 1
+        self.assertAlmostEqual(m["eps_g3"], g, places=6)
+        self.assertAlmostEqual(m["div_yield"], 0.02)
+        self.assertAlmostEqual(m["peg"], 25 / (g * 100), places=6)
+        self.assertAlmostEqual(m["pegy"], 25 / (g * 100 + 2), places=6)
+
+    def test_no_pe_when_loss(self):
+        facts = {"facts": {"eps": {"EarningsPerShareDiluted": company([-0.1] * 8)}}}
+        m = F.metrics(facts, 10.0, date(2023, 3, 1))
+        self.assertIsNone(m["pe"])
+        self.assertIsNone(m["pegy"])
+
+
+class Scoring(unittest.TestCase):
+    def test_sector_relative_ranks(self):
+        rows = []
+        for sec_, base in [("A", 0.01), ("B", 0.10)]:
+            for i in range(6):
+                rows.append({"sector": sec_, "earn_yield": base + i * 0.001, "fcf_yield": base + i * 0.001,
+                             "ev_ebit": None, "pegy": None, "pb": None, "roe": .1, "op_margin": .1, "net_margin": .1,
+                             "fscore": 5, "debt_equity": 1, "accruals": 0, "eps_g3": .1, "rev_g3": .1, "rev_g1": .1,
+                             "eps_g1": .1, "r12_1": .1, "rs6_sector": 0, "vs_sma200": 0})
+        df = screen.score(pd.DataFrame(rows))
+        # the cheapest name in the expensive sector ranks as high as the cheapest in the cheap one
+        top = df.groupby("sector")["value"].max()
+        self.assertAlmostEqual(top["A"], top["B"])
+
+
+if __name__ == "__main__":
+    unittest.main()
