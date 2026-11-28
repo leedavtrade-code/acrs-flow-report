@@ -17,7 +17,9 @@ def rotation_context():
     res = engine.run(O, C, cash, config.DEFAULT)
     sig = res["strategy"].sig
     d = C.index[-1]
-    held = res["log"][-1]["picks"]
+    from ..analyze import is_month_end
+    closed = [e for e in res["log"] if is_month_end(e["date"])]
+    held = closed[-1]["picks"]
     acwi = C["ACWI"]
     out = {"held": held, "eligible": [], "downtrend": [], "sectors": {}}
     for etf, name in config.SECTORS.items():

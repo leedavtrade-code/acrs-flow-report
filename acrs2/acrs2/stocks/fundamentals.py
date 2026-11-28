@@ -15,8 +15,26 @@ def _d(s):
     return date.fromisoformat(s)
 
 
+PER_SHARE = {"eps", "dps"}
+SHARE_COUNTS = {"shares_diluted", "shares_out"}
+
+
+def _split_factor(splits, filed, asof):
+    """Product of split ratios that happened after a fact was filed but by asof."""
+    f = 1.0
+    fd = _d(filed)
+    for sd, ratio in splits:
+        if fd < sd <= asof:
+            f *= ratio
+    return f
+
+
 def _rows(facts, metric, asof):
-    """Merge candidate tags by priority; per period keep the latest filing known at asof."""
+    """Merge candidate tags by priority; per period keep the latest filing known at asof.
+    Per-share values and share counts filed before a later stock split are restated
+    to the post-split basis, so they match today's (split-adjusted) price."""
+    splits = facts.get("_splits") or []
+    adj = metric in PER_SHARE or metric in SHARE_COUNTS
     series = facts.get(metric, {})
     best = {}
     for prio, tag in enumerate(TAGS[metric]):
@@ -26,6 +44,9 @@ def _rows(facts, metric, asof):
         for start, end, val, filed, form in rows:
             if _d(filed) > asof or val is None:
                 continue
+            if adj and splits:
+                k = _split_factor(splits, filed, asof)
+                val = val / k if metric in PER_SHARE else val * k
             key = (start, end)
             if is_dei:   # multi-class cover-page counts: sum classes reported in the same filing
                 k2 = (start, end, filed)
@@ -43,25 +64,41 @@ def _rows(facts, metric, asof):
 
 
 def quarterly(facts, metric, asof):
-    """Discrete quarterly values (oldest -> newest) as [(end_date, value)], Q4 derived from FY."""
+    """Discrete quarterly values (oldest -> newest) as [(end_date, value)].
+
+    Uses reported 3-month figures; fills gaps from year-to-date figures
+    (Q2 = H1 - Q1, Q3 = 9M - H1, Q4 = FY - 9M), which many filers report instead.
+    """
     rows = _rows(facts, metric, asof)
-    q, fy = {}, []
+    q = {}
+    by_start = {}
     for (start, end), val in rows.items():
         if start is None:
             continue
-        days = (_d(end) - _d(start)).days
+        s0, e0 = _d(start), _d(end)
+        days = (e0 - s0).days
         if 80 <= days <= 100:
-            q[_d(end)] = (_d(start), val)
-        elif 350 <= days <= 380:
-            fy.append((_d(start), _d(end), val))
-    for s, e, val in fy:
-        if any(abs((e - qe).days) <= 7 for qe in q):
-            continue
-        inside = [v for qe, (qs, v) in q.items() if qs >= s - timedelta(days=7) and qe <= e - timedelta(days=60)]
-        if len(inside) == 3:
-            q[e] = (e - timedelta(days=91), val - sum(inside))
-    out = sorted((e, v) for e, (s, v) in q.items())
-    # drop near-duplicate period ends
+            q[e0] = val
+        for k, (lo, hi) in enumerate([(80, 100), (170, 195), (260, 290), (350, 380)], start=1):
+            if lo <= days <= hi:
+                by_start.setdefault(s0, {})[k] = (e0, val)
+
+    def have(e):
+        return any(abs((e - qe).days) <= 10 for qe in q)
+
+    for s0, cum in by_start.items():
+        for k in (2, 3, 4):
+            if k in cum and (k - 1) in cum:
+                e, v = cum[k]
+                if not have(e):
+                    q[e] = v - cum[k - 1][1]
+        # FY with three reported quarters but no 9M figure
+        if 4 in cum and 3 not in cum:
+            e, v = cum[4]
+            inside = [qv for qe, qv in q.items() if s0 <= qe <= e - timedelta(days=60)]
+            if len(inside) == 3 and not have(e):
+                q[e] = v - sum(inside)
+    out = sorted(q.items())
     clean = []
     for e, v in out:
         if clean and (e - clean[-1][0]).days < 45:
@@ -144,10 +181,21 @@ def metrics(facts, price, asof, sector=""):
     g = lambda m, lag=0: ttm(f, m, asof, lag)[1]
     gi = lambda m, lag=0: instant(f, m, asof, lag)[1]
     eps_end, eps = ttm(f, "eps", asof)
+    ni_end, _ni = ttm(f, "net_income", asof)
+    derived = False
+    if ni_end is not None and (eps_end is None or (ni_end - eps_end).days > 120):
+        sh_now = quarterly(f, "shares_diluted", asof)
+        sh_now = sh_now[-1][1] if sh_now else instant(f, "shares_out", asof)[1]
+        if sh_now:
+            eps_end, eps, derived = ni_end, _ni / sh_now, True
     if eps_end is None:
         return None
     stale = (asof - eps_end).days
-    eps1, eps3 = g("eps", 1), g("eps", 3)
+    if derived:
+        sh_for = lambda lag: (g("net_income", lag) / (eps and _ni / eps)) if g("net_income", lag) is not None else None
+        eps1, eps3 = sh_for(1), sh_for(3)
+    else:
+        eps1, eps3 = g("eps", 1), g("eps", 3)
     rev, rev1, rev3 = g("revenue"), g("revenue", 1), g("revenue", 3)
     ni, ni1 = g("net_income"), g("net_income", 1)
     opi = g("op_income")
@@ -211,7 +259,7 @@ def metrics(facts, price, asof, sector=""):
     fscore = int(sum(bool(v) for v in tests.values()))
 
     return {
-        "eps_period_end": eps_end.isoformat(), "stale_days": stale,
+        "eps_period_end": eps_end.isoformat(), "stale_days": stale, "eps_derived": derived,
         "price": price, "mcap": mcap, "eps": eps,
         "pe": pe, "eps_g1": eg1, "eps_g3": eg3, "peg": peg, "pegy": pegy,
         "div_yield": dy, "earn_yield": _div(eps, price),
@@ -228,6 +276,7 @@ def metrics(facts, price, asof, sector=""):
         "sh_yield": _div((divpaid or 0) + buyb, mcap),
         "dilution": _div(shares - shares1, shares1) if shares and shares1 else None,
         "fscore": fscore, "fscore_tests": {k: bool(v) for k, v in tests.items()},
-        "eps_hist": [(e.isoformat(), round(v, 4)) for e, v in ttm_series(f, "eps", asof)[-20:]],
+        "eps_hist": ([(e.isoformat(), round(v / (_ni / eps), 4)) for e, v in ttm_series(f, "net_income", asof)[-20:]]
+                     if derived else [(e.isoformat(), round(v, 4)) for e, v in ttm_series(f, "eps", asof)[-20:]]),
         "rev_hist": [(e.isoformat(), v) for e, v in ttm_series(f, "revenue", asof)[-20:]],
     }

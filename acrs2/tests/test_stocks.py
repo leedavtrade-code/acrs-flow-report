@@ -56,6 +56,40 @@ class PointInTime(unittest.TestCase):
         self.assertEqual(F.instant(facts, "shares_out", date(2024, 5, 1))[1], 150)
 
 
+class Adjustments(unittest.TestCase):
+    def test_quarters_from_year_to_date(self):
+        rows = [q("2025-01-01", "2025-03-31", 1, "2025-04-30"),
+                q("2025-01-01", "2025-06-30", 3, "2025-07-30"),       # H1 only
+                q("2025-01-01", "2025-09-30", 6, "2025-10-30"),       # 9M only
+                q("2025-01-01", "2025-12-31", 10, "2026-02-15", "10-K")]
+        facts = {"eps": {"EarningsPerShareDiluted": rows}}
+        vals = [v for _, v in F.quarterly(facts, "eps", date(2026, 3, 1))]
+        self.assertEqual(vals, [1, 2, 3, 4])
+        self.assertEqual(F.ttm(facts, "eps", date(2026, 3, 1))[1], 10)
+
+    def test_split_after_filing_is_applied(self):
+        facts = {"eps": {"EarningsPerShareDiluted": company([1, 1, 1, 1])},
+                 "_splits": [(date(2022, 2, 15), 4.0)]}
+        # before the split: pre-split EPS; after it: restated to the new share basis
+        self.assertEqual(F.ttm(facts, "eps", date(2022, 2, 14))[1], 4)
+        self.assertEqual(F.ttm(facts, "eps", date(2022, 3, 1))[1], 1)
+
+    def test_split_before_filing_not_applied_twice(self):
+        rows = company([1, 1, 1, 1], filed_lag_days=400)    # filed after the split, already restated
+        facts = {"eps": {"EarningsPerShareDiluted": rows}, "_splits": [(date(2022, 1, 15), 4.0)]}
+        self.assertEqual(F.ttm(facts, "eps", date(2023, 3, 1))[1], 4)
+
+    def test_eps_derived_when_no_eps_tag(self):
+        ni = company([100, 100, 100, 100])
+        sh = company([50, 50, 50, 50])
+        facts = {"facts": {"net_income": {"NetIncomeLoss": ni},
+                           "shares_diluted": {"WeightedAverageNumberOfDilutedSharesOutstanding": sh}}}
+        m = F.metrics(facts, 40.0, date(2022, 3, 1))
+        self.assertTrue(m["eps_derived"])
+        self.assertAlmostEqual(m["eps"], 8.0)
+        self.assertAlmostEqual(m["pe"], 5.0)
+
+
 class Ratios(unittest.TestCase):
     def test_pe_peg_pegy(self):
         # TTM EPS 1.0 three years before, 2.0 now -> CAGR 26%; price 50 -> P/E 25

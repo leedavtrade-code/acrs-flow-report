@@ -18,6 +18,53 @@ PILLARS = {
 }
 
 
+# Companies that re-registered under a new holding-company CIK: older history lives
+# under the predecessor. Facts are merged; the successor wins where both report a period.
+PREDECESSOR = {"XOM": 34088}
+
+
+def merged_facts(facts, ticker, cik):
+    d = facts.get(cik)
+    if ticker not in PREDECESSOR:
+        return d
+    old = sec.load(PREDECESSOR[ticker])
+    if not old:
+        return d
+    if not d:
+        return old
+    m = {"name": d["name"], "cik": d["cik"], "facts": {}}
+    for metric in set(d["facts"]) | set(old["facts"]):
+        tags = {}
+        for src in (old["facts"].get(metric, {}), d["facts"].get(metric, {})):
+            for tag, rows in src.items():
+                tags.setdefault(tag, []).extend(rows)
+        m["facts"][metric] = tags
+    return m
+
+
+def splits(tickers, refresh=False):
+    """Yahoo split history {ticker: [(date, ratio)]}, cached."""
+    import time
+    from datetime import date as _date
+    f = D.CACHE / "px" / "splits.json"
+    cache = json.loads(f.read_text()) if f.exists() else {}
+    fresh = f.exists() and time.time() - f.stat().st_mtime < 3 * 86400 and not refresh
+    if not fresh:
+        import requests
+        for t in tickers:
+            try:
+                r = requests.get(D.URL.format(t=t), params={"range": "10y", "interval": "3mo", "events": "split"},
+                                 headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+                ev = r.json()["chart"]["result"][0].get("events", {}).get("splits", {})
+                cache[t] = sorted([_date.fromtimestamp(v["date"]).isoformat(), v["numerator"] / v["denominator"]]
+                                  for v in ev.values() if v.get("denominator"))
+            except Exception:
+                cache.setdefault(t, [])
+            time.sleep(0.12)
+        f.write_text(json.dumps(cache))
+    return {t: [(_date.fromisoformat(d), r) for d, r in v] for t, v in cache.items()}
+
+
 def _prices(tickers, start="2021-01-01"):
     old = D.CACHE
     D.CACHE = old / "px"
@@ -101,7 +148,9 @@ def flags(r, tail):
     if (r.get("stale_days") or 0) > 150:
         f.append(("warn", "Stale filings"))
     if (r.get("fscore") or 0) >= 8:
-        f.append(("good", f"F-score {r['fscore']}"))
+        f.append(("good", f"F-score {int(r['fscore'])}"))
+    if r.get("eps_derived"):
+        f.append(("warn", "EPS derived (NI ÷ shares)"))
     if r.get("sector_etf") in tail.get("held", []):
         f.append(("good", "Sector held by ACRS2"))
     elif r.get("sector_etf") in tail.get("eligible", []):
@@ -117,19 +166,21 @@ def build(rotation=None, refresh=False):
     u = universe.load(refresh)
     facts = sec.load_many(list(u.cik), refresh=refresh, progress=False)
     close, raw = _prices(list(u.yahoo))
+    spl = splits(list(u.yahoo), refresh)
     etfs = D.load(list(universe.SECTOR_ETF.values()), "1998-12-01")
     etf_close = pd.DataFrame({t: f["adjclose"] for t, f in etfs.items()})
     asof_ts = close.index[-1]
     asof = asof_ts.date()
     rows = []
     for _, s in u.iterrows():
-        d = facts.get(s.cik)
+        d = merged_facts(facts, s.ticker, s.cik)
         if s.yahoo not in raw or d is None:
             continue
         px = raw[s.yahoo].dropna()
         if px.empty:
             continue
         price = float(px.iloc[-1])
+        d = {**d, "facts": {**d["facts"], "_splits": spl.get(s.yahoo, [])}}
         try:
             m = F.metrics(d, price, asof, s.sector)
         except Exception as e:   # one bad filing set must not stop the board
@@ -147,6 +198,8 @@ def build(rotation=None, refresh=False):
     recs = []
     for r in df.to_dict("records"):
         r = {k: (None if isinstance(v, float) and not math.isfinite(v) else v) for k, v in r.items()}
+        if r.get("fscore") is not None:
+            r["fscore"] = int(r["fscore"])
         r["flags"] = flags(r, tail)
         recs.append(r)
     recs.sort(key=lambda r: (r["composite"] is None, -(r["composite"] or 0)))
