@@ -161,6 +161,43 @@ init();
 """
 
 
+def backtest_html():
+    from pathlib import Path
+    f = Path(__file__).resolve().parents[3] / "ACRS2_Stock_Backtest.json"
+    if not f.exists():
+        return ""
+    import json as _j
+    R = _j.loads(f.read_text())
+    c = R["composite"]
+    pc = lambda v, s=False: (f"{v*100:+.1f}%" if s else f"{v*100:.1f}%").replace("-", "−")
+    q = c["quintiles_ann"]
+    mx = max(q.values())
+    bars = "".join(f'<div class="hr"><span class="hl">{k}{" (lowest score)" if k=="Q1" else " (highest score)" if k=="Q5" else ""}</span>'
+                   f'<span class="ht" style="background:none"><i class="pos" style="left:0;width:{v/mx*100:.0f}%"></i></span>'
+                   f'<span class="hv">{pc(v)}</span></div>' for k, v in q.items())
+    per = "".join(f"<tr><td class='l'>{p['period']}</td><td class='{'p' if p['excess_ann']>0 else 'n'}'>{pc(p['excess_ann'],True)}</td>"
+                  f"<td>{p['excess_t']:.1f}</td><td>{p['ic']:+.3f}</td><td>{p['missing_names']:.0f}</td></tr>" for p in R["periods"])
+    pil = "".join(f"<tr><td class='l'>{k.title()}</td><td class='{'p' if v['excess_ann']>0 else 'n'}'>{pc(v['excess_ann'],True)}</td>"
+                  f"<td>{v['excess_t']:.1f}</td><td>{v['ic']:+.3f}</td></tr>" for k, v in R["pillars"].items())
+    lo, mid, hi = c["excess_ci90"]
+    return f"""<section><h2>Does the score pick winners? Backtest result</h2>
+<div class="verdict" style="border-left-color:var(--neg)"><p><b>No. The composite score has shown no edge.</b> At each month-end from {R['start'][:7]} to {R['end'][:7]}
+({R['months']} months, about {c['avg_names']:.0f} stocks a month), the score was rebuilt from only what was known then: filings already filed, prices up to that day,
+and only stocks already in the index. The top 20% then made <b>{pc(c['top_net_ann'])}</b> a year after costs, against <b>{pc(c['universe_ann'])}</b> for
+all stocks equally weighted. That's {pc(c['excess_ann_arith'],True)} a year (90% range {pc(lo,True)} to {pc(hi,True)}), and it beat the average in
+{c['months_top_beats']*100:.0f}% of months, a coin flip. The score's rank correlation with next month's return is {c['ic_mean']:+.3f}, effectively zero.</p>
+<p>The test itself was checked: fed the actual future returns, it ranks perfectly, and historical P/Es match what the stocks really traded at.
+The pass criteria were written down before the run (experiments.json, trial 4), and the score was not re-weighted after seeing the result.</p></div>
+<div class="cols" style="margin-top:14px"><div><h3 class="sub">Yearly return by score quintile</h3><div class="hb">{bars}</div>
+<p class="sub">If the score worked, these would rise from Q1 to Q5. They don't, and the lowest-scored stocks did best.</p></div>
+<div><h3 class="sub">By period</h3><div class="tw"><table><thead><tr><th class="l">Period</th><th>Top 20% vs all</th><th>t-stat</th><th>Rank corr.</th><th>Missing names</th></tr></thead><tbody>{per}</tbody></table></div>
+<h3 class="sub" style="margin-top:12px">Each pillar on its own</h3><div class="tw"><table><thead><tr><th class="l">Pillar</th><th>Top 20% vs all</th><th>t-stat</th><th>Rank corr.</th></tr></thead><tbody>{pil}</tbody></table></div></div></div>
+<p class="sub">"Missing names" counts companies that were in the index then but have since left it. The data can't include them. Results are no better in 2024–26, when few are missing, so that gap isn't hiding an edge.
+A t-stat needs to be about 2 or more before a result is worth trusting.</p>
+<div class="note"><b>How to use this page, then.</b> The numbers on each card are accurate (checked against an independent broker feed). Use it as a research tool to understand
+a company you are already looking at. Don't buy the top of the score list expecting it to beat the market.</div></section>"""
+
+
 def render(B, rotation):
     sec_chips = []
     for etf, info in rotation.get("sectors", {}).items():
@@ -188,6 +225,8 @@ def render(B, rotation):
 <p class="sub">Click a column to sort. Click a row for the full stock card. Pillar bars show the percentile within the stock's own sector, so a bank is compared with banks and software with software.</p>
 <div id="tbl" class="tw"></div></section>
 
+{backtest_html()}
+
 <section><h2>What the numbers mean</h2><dl class="def">
 <dt>P/E</dt><dd>Price ÷ diluted EPS over the last four reported quarters.</dd>
 <dt>PEG</dt><dd>P/E ÷ EPS growth in percent. Growth is the 3-year compound annual growth of trailing EPS, capped at 50%/yr, because growth off a tiny base year explodes and doesn't persist. Below 1 means the price is low relative to growth (Peter Lynch's rule of thumb).</dd>
@@ -202,10 +241,10 @@ def render(B, rotation):
 </dl>
 <div class="note" style="margin-top:14px"><b>Read this before trusting the score.</b>
 <ul style="margin:.4em 0 0;padding-left:20px">
-<li><b>The composite score is a ranking, not a tested return forecast.</b> It has not been backtested yet. That's the next step: the SEC data is point-in-time, so it can be tested honestly.</li>
+<li><b>The composite score was backtested and showed no edge</b> (see above). Treat it as a summary of the card, not as a buy signal.</li>
 <li><b>Growth is trailing, not forward.</b> Analyst estimates need a paid data feed. Trailing growth can flatter a company whose best years are behind it.</li>
 <li><b>Data limitations.</b> Companies that report unusually (multi-class shares, insurers, REITs where FFO matters more than EPS) can show odd ratios. Check the card before acting. Banks have no EV/EBIT, FCF yield or gross margin.</li>
-<li><b>The universe is today's S&P 500.</b> That's fine for a live screen, but it would bias a backtest, so the backtest will need historical membership.</li>
+<li><b>The universe is today's S&P 500.</b> The backtest only includes each stock from its index entry date. Companies that have since left the index aren't available.</li>
 </ul></div></section>
 
 <div id="dlg" role="dialog" aria-modal="true"><div id="card"></div></div>
