@@ -31,6 +31,15 @@
       "params": "default with top_k=7",
       "counts_as_trials": 0,
       "status": "proposed (already counted in grid)"
+    },
+    {
+      "id": 4,
+      "date": "2026-11-29",
+      "name": "stock-score-backtest",
+      "hypothesis": "The live Stock Lab composite (equal-weight Value/Quality/Growth/Momentum, sector-relative percentiles), computed point-in-time monthly, ranks stocks usefully: (a) top quintile beats the equal-weight point-in-time S&P 500 universe after 10bps costs, (b) quintile returns are roughly monotonic, (c) mean monthly rank IC > 0 with t-stat > 2. Pass = all three. The score definition is frozen as in screen.py; no re-weighting after seeing results (any change = new trial).",
+      "params": "monthly rebalance 2013-2026, universe = current S&P 500 members that were index members at the date (Wikipedia change log); equal-weight quintiles",
+      "counts_as_trials": 1,
+      "status": "registered"
     }
   ]
 }
