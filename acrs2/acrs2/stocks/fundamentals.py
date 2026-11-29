@@ -245,8 +245,12 @@ def metrics(facts, price, asof, sector=""):
     debt = ltd + std
 
     mcap = price * shares if shares else None
-    if dps is None and divpaid and shares:
-        dps = divpaid / shares
+    # Declared per-share dividends are the default. Some filers tag them inconsistently
+    # across year-to-date periods (Booking), so fall back to cash paid per share when the
+    # declared figure is less than half of it.
+    cash_dps = divpaid / shares if divpaid and shares else None
+    if cash_dps and (dps is None or dps < 0.5 * cash_dps):
+        dps = cash_dps
     dy = _div(dps, price) or 0.0
     pe = _div(price, eps) if eps and eps > 0 else None
     eg3 = _cagr(eps, eps3, 3)
