@@ -76,6 +76,24 @@
       "counts_as_trials": 1,
       "status": "FAILED dev threshold: 12-month >=30% crash rate Q1 17.3% -> Q5 25.4% (ratio 1.47 < 2.0), monotonic, Q5>Q1 in 83% of months. Directionally consistent but below the registered bar. Holdout not opened.",
       "params": "single signal, sector-relative percentile, monthly, equal-weight quintiles, 10bps"
+    },
+    {
+      "id": 9,
+      "date": "2026-11-29",
+      "name": "signal-confluence",
+      "hypothesis": "(User's hypothesis.) When several signals agree on a stock, the outcome is more reliable. Agreement = number of signals where the stock is in the top 30% of its sector (bullish count) or bottom 30% (bearish count), over 7 signals: value, quality, growth, momentum pillars + earnings surprise, share-count change, gross profitability. Pass: (a) average excess return and hit rate rise steadily with the agreement count; (b) the 'strong agreement' group beats the universe with t >= 2.5 across all months; (c) the sign holds in >= 70% of calendar years (each year tested separately, replacing a single locked holdout); (d) it holds in both market-uptrend and market-downtrend months.",
+      "params": "monthly 2013-2026, horizons 1/3/12 months, point-in-time universe",
+      "counts_as_trials": 1,
+      "status": "FAILED (2026-11-29). Strong bullish agreement (net >= 3 of 7 signals): +0.0%/yr at 1m (t 0.0), +0.1% at 3m, -0.3% at 12m; beat the average 45-50% of the time. Strong bearish agreement did slightly better (+1.8 to +2.3%/yr, not significant). Positive in 7/14 years; uptrend months +0.3%/yr, downtrend (25 months) -1.5%/yr. No trend over time. Agreement among signals that each carry no information adds no information."
+    },
+    {
+      "id": 10,
+      "date": "2026-11-29",
+      "name": "volatility-crash-forecast (verification of trial 8 finding)",
+      "hypothesis": "Trial 8's crash gradient comes from recent volatility. 3-month realised volatility alone predicts the chance of a >=30% drop within 12 months, in every year and in both market regimes.",
+      "params": "vol quintiles within the point-in-time universe, monthly 2013-2025",
+      "counts_as_trials": 1,
+      "status": "CONFIRMED as a risk forecast, not a return signal. Crash rate by vol quintile 12% -> 17% -> 21% -> 29% -> 42%; Q5 > Q1 in 13/13 years and 100% of months; same in uptrend (13% vs 44%) and downtrend (13% vs 41%) regimes. Fundamental risk flags (F-score, accruals, leverage) add nothing (Q5/Q1 0.8). Returns rise with vol and Sharpe is flat (0.91-0.97), so low vol is not a free lunch; high-vol returns are also inflated by survivorship."
     }
   ]
 }
