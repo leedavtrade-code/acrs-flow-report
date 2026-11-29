@@ -131,6 +131,22 @@ def score(df):
     return df
 
 
+def add_crash_risk(df):
+    """Attach the calibrated 12-month crash odds for each stock's volatility quintile today,
+    and an equal-risk position size relative to the median stock."""
+    from .crash import OUT
+    if not OUT.exists() or "vol" not in df:
+        return df
+    cal = json.loads(OUT.read_text())["quintiles"]
+    v = pd.to_numeric(df["vol"], errors="coerce")
+    q = pd.qcut(v.rank(method="first"), 5, labels=False) + 1
+    df["vol_q"] = q
+    for k in ("p20", "p30", "p50", "dd_median", "p30_year_min", "p30_year_max"):
+        df[f"crash_{k}"] = q.map(lambda x: cal[str(int(x))][k] if pd.notna(x) else np.nan)
+    df["size_x"] = (v.median() / v).clip(0.25, 2.0)
+    return df
+
+
 def flags(r, tail):
     f = []
     if r.get("pegy") is not None and np.isfinite(r["pegy"]) and 0 < r["pegy"] < 1:
@@ -157,6 +173,10 @@ def flags(r, tail):
         f.append(("good", "Sector in uptrend"))
     elif r.get("sector_etf") in tail.get("downtrend", []):
         f.append(("warn", "Sector in downtrend"))
+    if r.get("vol_q") == 5:
+        f.append(("bad", f"High crash risk ({r['crash_p30']*100:.0f}%)"))
+    elif r.get("vol_q") == 1:
+        f.append(("good", "Low crash risk"))
     if (r.get("vs_sma200") or 0) < 0:
         f.append(("warn", "Below 200-day"))
     return f
@@ -194,6 +214,7 @@ def build(rotation=None, refresh=False):
         rec.update(momentum(close, etf_close, s.yahoo, s.sector_etf))
         rows.append(rec)
     df = score(pd.DataFrame(rows))
+    df = add_crash_risk(df)
     tail = rotation or {}
     recs = []
     for r in df.to_dict("records"):

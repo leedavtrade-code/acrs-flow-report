@@ -147,3 +147,18 @@ class Scoring(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CrashRisk(unittest.TestCase):
+    def test_quintile_mapping_and_size(self):
+        import numpy as np
+        from acrs2.stocks.crash import OUT
+        if not OUT.exists():
+            self.skipTest("calibration not built")
+        df = pd.DataFrame({"vol": np.linspace(0.1, 0.6, 50)})
+        out = screen.add_crash_risk(df)
+        self.assertEqual(out["vol_q"].iloc[0], 1)
+        self.assertEqual(out["vol_q"].iloc[-1], 5)
+        self.assertLess(out["crash_p30"].iloc[0], out["crash_p30"].iloc[-1])
+        self.assertTrue((out["size_x"] <= 2.0).all() and (out["size_x"] >= 0.25).all())
+        self.assertGreater(out["size_x"].iloc[0], 1)          # calm stock -> larger equal-risk size

@@ -39,6 +39,9 @@ label.tg{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:cente
 .fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 14px;font-size:13px}
 dl.def{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:13.5px;margin:0}dl.def dt{font-weight:600}dl.def dd{margin:0;color:var(--mute)}
 svg.sp{width:100%;height:70px}
+.crash{display:inline-block;min-width:38px;text-align:center;border-radius:6px;padding:0 5px;font-weight:600}
+.crash.q1{background:var(--chip-buy);color:var(--pos)}.crash.q2{background:var(--chip-buy);color:var(--pos);opacity:.75}
+.crash.q3{background:var(--soft)}.crash.q4{background:var(--chip-sell);color:var(--neg);opacity:.75}.crash.q5{background:var(--chip-sell);color:var(--neg)}
 """
 
 JS = r"""
@@ -67,6 +70,7 @@ const COLS = [
   ['rev_g1','Rev 1y',r=>`<span class="${cls(r.rev_g1)}">${fmt.spct(r.rev_g1,0)}</span>`],
   ['roe','ROE',r=>fmt.pct(r.roe,0)],['fcf_yield','FCF yld',r=>fmt.pct(r.fcf_yield)],
   ['fscore','F',r=>fmt.int(r.fscore)],
+  ['crash_p30','Crash risk',r=>r.crash_p30==null?'–':`<span class="crash q${r.vol_q}" title="Chance of a 30%+ drop within 12 months, from stocks this volatile 2013-2025">${Math.round(r.crash_p30*100)}%</span>`],
   ['r12_1','12-1m',r=>`<span class="${cls(r.r12_1)}">${fmt.spct(r.r12_1,0)}</span>`],
   ['rs6_sector','vs sector 6m',r=>`<span class="${cls(r.rs6_sector)}">${fmt.spct(r.rs6_sector,0)}</span>`],
   ['flags','Flags',r=>r.flags.map(([k,t])=>`<span class="fl ${k}">${t}</span>`).join(''),'n'],
@@ -81,7 +85,7 @@ const PRESETS = {
   mom:{label:'Momentum + sector tailwind',note:'Top-20% momentum in a sector that is in an uptrend or held by the ACRS2 rotation.',f:r=>r.momentum>=.8&&r.flags.some(f=>f[1].startsWith('Sector held')||f[1]==='Sector in uptrend')},
   income:{label:'Dividend income',note:'Yield of 2.5% or more, F-score 6 or higher, FCF covers the dividend, no leverage flag.',f:r=>r.div_yield>=.025&&r.fscore>=6&&(r.fcf_yield==null||r.fcf_yield>r.div_yield)&&!r.flags.some(f=>f[1]==='High leverage')},
 };
-let state = {preset:'all', sector:'', q:'', key:'composite', asc:false, tail:false, noloss:false};
+let state = {preset:'all', sector:'', q:'', key:'composite', asc:false, tail:false, noloss:false, calm:false};
 
 function rows(){
   const P = PRESETS[state.preset].f;
@@ -89,7 +93,8 @@ function rows(){
     .filter(r=>!state.sector||r.sector===state.sector)
     .filter(r=>!state.q||(r.ticker+' '+r.name+' '+r.industry).toLowerCase().includes(state.q))
     .filter(r=>!state.tail||r.flags.some(f=>f[1].startsWith('Sector held')||f[1]==='Sector in uptrend'))
-    .filter(r=>!state.noloss||(r.eps!=null&&r.eps>0));
+    .filter(r=>!state.noloss||(r.eps!=null&&r.eps>0))
+    .filter(r=>!state.calm||r.vol_q!==5);
   const k = state.key, dir = state.asc?1:-1;
   out.sort((a,b)=>{const x=a[k],y=b[k]; if(x==null&&y==null)return 0; if(x==null)return 1; if(y==null)return -1;
     return (typeof x==='string'?x.localeCompare(y):x-y)*dir;});
@@ -111,7 +116,7 @@ function spark(pts, label){
   const v = pts.map(p=>Array.isArray(p)?p[1]:p); const lo=Math.min(...v), hi=Math.max(...v), W=400, H=70;
   const X=i=>4+i/(v.length-1)*(W-8), Y=x=>H-6-(hi===lo?.5:(x-lo)/(hi-lo))*(H-12);
   const zero = lo<0&&hi>0?`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`:'';
-  return `<div class="sub">${label}</div><svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${zero}<polyline fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/></svg>`;
+  return `<div><div class="sub">${label}</div><svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${zero}<polyline fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/></svg></div>`;
 }
 function M(l,v,s=''){return `<div class="m"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`}
 function open(t){
@@ -134,6 +139,15 @@ function open(t){
    ${M('ROE',fmt.pct(r.roe))}${M('Gross margin',fmt.pct(r.gross_margin))}${M('Operating margin',fmt.pct(r.op_margin))}${M('Net margin',fmt.pct(r.net_margin))}
    ${M('Debt / equity',fmt.x(r.debt_equity,2))}${M('Interest cover',fmt.x(r.int_cover),'EBIT ÷ interest')}
    ${M('Accruals',fmt.pct(r.accruals),'(NI − OCF) ÷ assets, lower is better')}${M('Share count 1y',fmt.spct(r.dilution),'+ means dilution')}</div>
+  <h3 class="sub">Crash risk (verified: held in 13 of 13 years and in rising and falling markets)</h3>
+  ${r.crash_p30==null?'<p class="sub">Not enough price history.</p>':`<div class="grid3">
+   ${M('Chance of a 30%+ drop',fmt.pct(r.crash_p30,0),'within 12 months · volatility group '+r.vol_q+' of 5')}
+   ${M('Chance of a 20%+ drop',fmt.pct(r.crash_p20,0))}${M('Chance of a 50%+ drop',fmt.pct(r.crash_p50,0))}
+   ${M('Typical worst drop',fmt.pct(r.crash_dd_median,0),'median, next 12 months')}
+   ${M('Range across years',fmt.pct(r.crash_p30_year_min,0)+' – '+fmt.pct(r.crash_p30_year_max,0),'30%+ drop odds, calmest year to 2020 crash year')}
+   ${M('Equal-risk size',fmt.x(r.size_x,2)+'×','vs a typical stock: same risk per position')}</div>
+   <p class="sub">Volatility over the last 3 months: ${fmt.pct(r.vol,0)}. These odds come from every S&P 500 stock in the same volatility group, 2013–2025.
+   They size risk; they don't predict direction (calm and wild stocks earned about the same return per unit of risk).</p>`}
   <h3 class="sub">Piotroski F-score: ${r.fscore??'–'}/9</h3><div class="fs">${tests}</div>
   <h3 class="sub" style="margin-top:12px">Price & trend</h3><div class="grid3">
    ${M('12-1 month',fmt.spct(r.r12_1),'skips last month')}${M('6 months',fmt.spct(r.r6))}${M('1 month',fmt.spct(r.r1))}
@@ -153,6 +167,7 @@ function init(){
   $('#q').oninput=e=>{state.q=e.target.value.toLowerCase().trim();draw()};
   $('#tail').onchange=e=>{state.tail=e.target.checked;draw()};
   $('#noloss').onchange=e=>{state.noloss=e.target.checked;draw()};
+  $('#calm').onchange=e=>{state.calm=e.target.checked;draw()};
   $('#dlg').onclick=e=>{if(e.target.id==='dlg')e.target.classList.remove('open')};
   document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').classList.remove('open')});
   draw();
@@ -220,7 +235,7 @@ def render(B, rotation):
 <section><h2>Screens</h2>
 <div class="bar" id="presets"></div><div class="preset-note" id="pnote"></div>
 <div class="bar"><select id="sector" aria-label="Sector"></select><input id="q" type="search" placeholder="Search ticker, name, industry" aria-label="Search">
-<label class="tg"><input type="checkbox" id="tail"> Sector in uptrend only</label><label class="tg"><input type="checkbox" id="noloss"> Profitable only</label>
+<label class="tg"><input type="checkbox" id="tail"> Sector in uptrend only</label><label class="tg"><input type="checkbox" id="noloss"> Profitable only</label><label class="tg"><input type="checkbox" id="calm"> Hide high crash risk</label>
 <span class="sub" id="count"></span></div>
 <p class="sub">Click a column to sort. Click a row for the full stock card. Pillar bars show the percentile within the stock's own sector, so a bank is compared with banks and software with software.</p>
 <div id="tbl" class="tw"></div></section>
@@ -237,6 +252,8 @@ def render(B, rotation):
 <dt>F-score</dt><dd>Piotroski's 9 pass/fail tests: profitability, cash flow, leverage, liquidity, dilution, margin and asset turnover trends. 8–9 is strong, 0–3 is weak.</dd>
 <dt>Accruals</dt><dd>(Net income − operating cash flow) ÷ assets. High values mean profits not backed by cash, a classic warning sign.</dd>
 <dt>12-1 month</dt><dd>12-month price return, skipping the most recent month. This is the standard momentum measure, because the last month tends to reverse.</dd>
+<dt>Crash risk</dt><dd>The share of S&P 500 stocks in the same volatility group (by 3-month price swings, split into fifths each month) that fell 30% or more from a peak within the next 12 months, 2013–2025. It held in every year and in rising and falling markets. It's the most reliable pattern found here, but it measures how hard a stock can fall, not whether it will rise. Companies that went bust or left the index aren't in the data, so the true odds for the wildest stocks are, if anything, higher.</dd>
+<dt>Equal-risk size</dt><dd>Median volatility ÷ this stock's volatility. Holding each position at this multiple of your normal size gives every position about the same day-to-day risk.</dd>
 <dt>Pillars</dt><dd><b>Value</b>: earnings yield, FCF yield, EV/EBIT, PEGY (P/B for financials). <b>Quality</b>: ROE, margin, F-score, leverage, accruals. <b>Growth</b>: EPS and revenue growth over 1 and 3 years. <b>Momentum</b>: 12-1 month, 6-month return vs sector ETF, distance from the 200-day. Each is a percentile within the sector. Score = the average of the four.</dd>
 </dl>
 <div class="note" style="margin-top:14px"><b>Read this before trusting the score.</b>
