@@ -171,6 +171,21 @@ def instant(facts, metric, asof, lag_years=0):
     return (e, v) if d <= 50 else (None, None)
 
 
+def sue(facts, asof):
+    """Standardised unexpected earnings for the latest quarter known at asof:
+    (EPS_q - EPS_q-4) / stdev of the previous 8 year-over-year quarterly changes."""
+    q = quarterly(facts, "eps", asof)
+    if len(q) < 13:
+        return None
+    v = [x for _, x in q]
+    d = [v[i] - v[i - 4] for i in range(4, len(v))]
+    hist = d[-9:-1]
+    sd = float(np.std(hist, ddof=1)) if len(hist) >= 6 else 0.0
+    if sd <= 0 or (asof - q[-1][0]).days > 150:
+        return None
+    return d[-1] / sd
+
+
 def _div(a, b):
     try:
         if a is None or b is None or b == 0 or not math.isfinite(a) or not math.isfinite(b):
@@ -299,6 +314,8 @@ def metrics(facts, price, asof, sector=""):
         "sh_yield": _div((divpaid or 0) + buyb, mcap),
         "dilution": _div(shares - shares1, shares1) if shares and shares1 else None,
         "fscore": fscore, "fscore_tests": {k: bool(v) for k, v in tests.items()},
+        "sue": None if derived else sue(f, asof),
+        "gp_assets": None if fin else _div(gp, assets),
         "eps_hist": ([(e.isoformat(), round(v / (_ni / eps), 4)) for e, v in ttm_series(f, "net_income", asof)[-20:]]
                      if derived else [(e.isoformat(), round(v, 4)) for e, v in ttm_series(f, "eps", asof)[-20:]]),
         "rev_hist": [(e.isoformat(), v) for e, v in ttm_series(f, "revenue", asof)[-20:]],

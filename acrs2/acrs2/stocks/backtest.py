@@ -75,6 +75,7 @@ def _month(t):
         p = a.iloc[-1]
         rec["r12_1"] = a.iloc[-22] / a.iloc[-253] - 1
         rec["vs_sma200"] = p / a.iloc[-200:].mean() - 1
+        rec["vol63"] = float(np.log(a).diff().iloc[-63:].std() * math.sqrt(252))
         e = etf.get(s.sector_etf)
         if e is not None:
             e = e.loc[:t].dropna()
@@ -84,7 +85,9 @@ def _month(t):
     if not rows:
         return t, None
     df = screen.score(pd.DataFrame(rows))
-    return t, df[["ticker", "sector", "composite", "value", "quality", "growth", "momentum", "stale_days"]]
+    keep = ["ticker", "sector", "composite", "value", "quality", "growth", "momentum", "stale_days",
+            "sue", "dilution", "gp_assets", "vol63", "fscore", "accruals", "debt_equity", "pe", "r12_1"]
+    return t, df[[k for k in keep if k in df.columns]]
 
 
 def build_panel(workers=4):
@@ -106,6 +109,21 @@ def build_panel(workers=4):
             if df is not None:
                 scores[t] = df
     return scores, A, added, months
+
+
+def forward_drawdown(A, months, u, days=252):
+    """Worst peak-to-trough drop over the next ~12 months, from the day after t."""
+    out = {}
+    ymap = dict(zip(u.ticker, u.yahoo))
+    idx = A.index
+    for t in months:
+        i0 = idx.get_indexer([t], method="pad")[0] + 1
+        if i0 + days > len(idx):
+            continue
+        w = A.iloc[i0:i0 + days]
+        dd = (w / w.cummax() - 1).min()
+        out[t] = pd.Series({tk: dd.get(y, np.nan) for tk, y in ymap.items()})
+    return out
 
 
 def forward_returns(A, months, u, horizon=1):
