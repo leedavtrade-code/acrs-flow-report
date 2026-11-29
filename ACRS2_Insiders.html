@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACRS2 Insider Ledger</title><style>
+:root{--bg:#f7f7f5;--card:#ffffff;--ink:#1c1d1f;--mute:#6a6d73;--line:#e3e3df;--soft:#f0f0ec;
+--s1:#2f6fdb;--s2:#8a8f98;--s3:#d9822b;--s4:#3f9d6a;--pos:#2e8b57;--neg:#c8483c;--acc:#2f6fdb;
+--chip-buy:#e3f1e8;--chip-sell:#f8e2df;--chip-hold:#e5ecfa;--warn:#fff6e0;--warnline:#e8c46a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121315;--card:#1b1c1f;--ink:#ececea;
+--mute:#9a9da3;--line:#2c2e32;--soft:#232428;--s1:#6c9cf0;--s2:#8d929b;--s3:#e79a4f;--s4:#5fbf8a;--pos:#5cc08a;
+--neg:#ec7468;--acc:#6c9cf0;--chip-buy:#1d3328;--chip-sell:#3a2220;--chip-hold:#1f2a40;--warn:#2b2516;--warnline:#7a6427}}
+:root[data-theme="dark"]{--bg:#121315;--card:#1b1c1f;--ink:#ececea;--mute:#9a9da3;--line:#2c2e32;--soft:#232428;
+--s1:#6c9cf0;--s2:#8d929b;--s3:#e79a4f;--s4:#5fbf8a;--pos:#5cc08a;--neg:#ec7468;--acc:#6c9cf0;--chip-buy:#1d3328;
+--chip-sell:#3a2220;--chip-hold:#1f2a40;--warn:#2b2516;--warnline:#7a6427}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:18px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:13px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
+.lead{color:var(--mute);margin:0 0 14px;font-size:14px}
+.verdict{border-left:4px solid var(--acc);padding:14px 16px;background:var(--soft);border-radius:8px;margin-top:16px}
+.verdict p{margin:.2em 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi span{color:var(--mute);font-size:12.5px}
+.kpi small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--card)}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+tr.held td{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+tr.inel td{color:var(--mute)}
+.p{color:var(--pos)}.n{color:var(--neg)}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:600}
+.chip.buy{background:var(--chip-buy);color:var(--pos)}.chip.sell{background:var(--chip-sell);color:var(--neg)}
+.chip.hold{background:var(--chip-hold);color:var(--acc)}
+.ok{color:var(--pos)}.no{color:var(--neg)}
+.chart{width:100%;height:auto;display:block}
+.chart .grid,.bars .grid{stroke:var(--line);stroke-width:1}.chart .grid.v{stroke-dasharray:2 4}
+.ax,.bl,.bv{fill:var(--mute);font-size:11px}.bl{fill:var(--ink)}
+.hb{display:grid;gap:3px;font-size:12.5px}.hr{display:grid;grid-template-columns:minmax(0,14em) 1fr 4.2em;gap:8px;align-items:center}
+.hl{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hv{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.ht{position:relative;height:13px;background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat}
+.ht i{position:absolute;top:1px;bottom:1px;border-radius:2px}.ht i.pos{background:var(--pos)}.ht i.neg{background:var(--neg)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.dot{fill:var(--s2);opacity:.55}.dot.def{fill:var(--acc);opacity:1;stroke:var(--card);stroke-width:2}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:8px;padding:10px 14px;font-size:13.5px}
+ol.rules{padding-left:20px;margin:0}ol.rules li{margin:.35em 0}
+.cmp td{white-space:normal;text-align:left;vertical-align:top}.cmp td:first-child{font-weight:600;width:22%}
+footer{color:var(--mute);font-size:12px;margin-top:24px;text-align:center}
+.yr td,.yr th{padding:5px 6px;font-size:12.5px}
+
+main{max-width:1180px}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);text-align:center}
+</style></head><body><main>
+<h1>ACRS2 · Insider Ledger</h1>
+<div class="sub">Officer and director open-market purchases in S&P 500 companies, from SEC Form 4 filings · filings processed through 2026-11-29 · not investment advice · <a href="ACRS2_Stocks.html">stock lab →</a></div>
+
+<div class="verdict"><p><b>Why this exists.</b> On 2013–2026 history, insider purchases showed a weak short-term hint: the month after
+the filing beat the average stock by about 2% a year, positive in 11 of 14 years. It wasn't strong enough to trust (t-stat 1.9; the bar was 2.5), and longer horizons showed nothing.
+This ledger records every new purchase from 2026-11-30 onward and scores it once its result is known. Because no one can fit rules to filings that haven't happened yet,
+this is the only fully clean test.</p>
+<p><b>How to read it.</b> Each purchase is measured from the close of the first trading day after it became public, against RSP (the equal-weight S&P 500).
+The scoreboard counts each company and filing day once. Treat it as unproven until there are at least 100 scored events and the t-stat stays above 2.</p></div>
+
+<div class="kpis"><div class='kpi'><span>Average 1-month result vs RSP</span><b>–</b><small>0 scored so far</small></div><div class='kpi'><span>Average 3-month result vs RSP</span><b>–</b><small>0 scored so far</small></div></div>
+
+<section><h2>Ledger</h2>
+<p class="lead">Newest first. Rows are added daily and never edited. "Pending" means the holding period hasn't finished yet.</p>
+<div class='empty'>No purchases recorded yet. The record starts with filings on 2026-11-30, and the first scores appear about a month after the first purchase.</div></section>
+
+<section><h2>Method</h2><ol class="rules">
+<li><b>Source.</b> SEC's daily filing index, read the morning after each filing day. Each S&P 500 Form 4 is opened and parsed. Checked against SEC's bulk data for two past days: identical companies, insiders and amounts.</li>
+<li><b>What counts.</b> Transaction code P (open-market purchase) by someone listed as a director or officer. Sales, grants, option exercises and 10%-holder-only filings are ignored.</li>
+<li><b>Timing.</b> Insiders must file within 2 business days of trading. Historically the price moved about 0% between the trade and the filing, so the filing delay costs very little.</li>
+<li><b>Scoring.</b> Stock total return minus RSP total return, starting at the close of the first trading day after the filing date, over 21 and 63 trading days.</li>
+</ol></section>
+<footer>ACRS2 Insider Ledger · updated daily by <code>python -m acrs2.stocks.insider_ledger</code></footer>
+</main></body></html>

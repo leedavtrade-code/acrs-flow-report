@@ -226,7 +226,7 @@ def render(B, rotation):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ACRS2 Stock Lab</title><style>{CSS}</style></head><body><main>
 <h1>ACRS2 · Stock Lab</h1>
-<div class="sub">Prices as of the {B['as_of']} close · fundamentals from SEC filings known by that date · {B['coverage']} of {B['n']} S&P 500 stocks with usable filings · not investment advice · <a href="ACRS2_Report.html">rotation report →</a></div>
+<div class="sub">Prices as of the {B['as_of']} close · fundamentals from SEC filings known by that date · {B['coverage']} of {B['n']} S&P 500 stocks with usable filings · not investment advice · <a href="ACRS2_Report.html">rotation report →</a> · <a href="ACRS2_Insiders.html">insider ledger →</a></div>
 
 <section><h2>Where the money is flowing (from the rotation board)</h2>
 <p class="lead">US sector ETFs: 3-month strength vs ACWI, and whether ACRS2 holds the sector, it is in an uptrend, or it is in a downtrend. Use it to decide where to look. Stocks carry it as a flag.</p>
