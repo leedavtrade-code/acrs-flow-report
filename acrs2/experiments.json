@@ -112,6 +112,12 @@
       "name": "execution-delay",
       "question": "How much does a manual decision delay cost each component?",
       "result": "Rotation (trade k sessions after the month-end signal): 1 day CAGR 6.09% / max drop -15.9%; 3 days 6.09% / -14.8%; 5 days 5.92% / -17.3%; 10 days 5.47% / -26.2%. Safe window about 3 trading days; beyond a week the crash protection arrives late. Insider purchases (6,195 S&P company-filing days): 21-session excess +0.22% at 1 session, +0.35% at 11; delay does not hurt, but there is no edge to lose. Crash risk: volatility measured a month earlier gives the same crash odds (Q1 12.5% vs 12.4%, Q5 41.4% vs 41.6%)."
+    },
+    {
+      "date": "2026-11-29",
+      "name": "overriding-risk-sizing",
+      "question": "What does overriding the risk sizing cost?",
+      "result": "Rotation 1999-2026: default vol-capped CAGR 6.09%, vol 10.2%, Sharpe 0.44, worst drop -15.9%, worst year -8.5%; equal dollars (no cap) 6.94% / 15.8% / 0.38 / -27.1% / -17.3%; 40% in top pick 7.12% / 14.1% / 0.42 / -26.9% / -16.9%. Random 12-stock portfolios (1,000 per method, 2013-2026, no picking skill): equal-risk CAGR 13.9%, Sharpe 0.90, median worst drop -28.0%, worst-10% -33.2%, P(drop>40%) 0%; equal dollars 14.7% / 0.90 / -29.4% / -34.9% / 1%; 3x on 2 favourites 14.6% / 0.87 / -29.4% / -35.9% / 2%; size by volatility 15.7% / 0.88 / -31.0% / -37.5% / 4%. Overriding mostly buys return with extra risk at a similar or worse Sharpe; the cost is in the tails. High-vol returns are flattered by survivorship (failed volatile names missing). Corrects an earlier unverified remark that overriding sizing costs more than slow execution: in return terms it does not."
     }
   ]
 }
