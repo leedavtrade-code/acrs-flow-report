@@ -18,7 +18,8 @@ A monthly relative-strength rotation across **21 country ETFs and 11 US sector E
 1. Score = average 3/6/12-month total return ÷ 3-month volatility.
 2. Eligible only if price > 200-day average **and** the 12-month return beats T-bills.
 3. Hold the top 5 eligible names. A holding stays while it ranks in the top 8.
-4. Each slot gets 1/5 of capital, scaled down if the ETF's volatility is above 12%. No leverage.
+4. Each slot gets 1/5 of capital, scaled down if the ETF's volatility is above 10%. No leverage.
+   (12% until 2026-11-29; changed to 10% after trial 13, which chose the cap by its stressed bad-case outcome.)
 5. Leftover capital goes to IEF if its trend is up, otherwise T-bills.
 6. Signal at the month-end close, fill at the next open, 10 bps per side.
 
@@ -33,14 +34,19 @@ A monthly relative-strength rotation across **21 country ETFs and 11 US sector E
 | Stop and gap exits leaked ~30R | No stops. Risk comes from the trend gates and volatility-capped sizing |
 | Builder not in the repo | One command rebuilds everything from raw data |
 
-## Results (as of 2026-11-25, Dec 1999 onward)
+## Results (10% cap, as of 2026-11-27, Dec 1999 onward)
 
 | | CAGR | Vol | Sharpe | Max DD |
 |---|---|---|---|---|
-| ACRS2 | 6.1% | 10.2% | 0.44 | −16% |
+| ACRS2 (10% cap) | 5.6% | 8.8% | 0.44 | −15% |
+| ACRS2 (12% cap, previous) | 6.1% | 10.2% | 0.44 | −16% |
 | SPY | 7.9% | 19.3% | 0.39 | −55% |
-| SPY at same vol | 5.4% | 10.0% | 0.38 | −33% |
+| SPY at the same vol as the 10% cap | 5.0% | 8.6% | 0.38 | −29% |
 | Equal-weight universe | 7.4% | 20.0% | 0.36 | −59% |
+
+**Choosing the cap (trial 13):** 5,000 simulated 10-year futures plus a surprise −15% overnight shock per decade.
+At 10%, the bad case (5th percentile) is +0.7%/yr, the middle 4.9%/yr, the good case 9.2%/yr, and the chance of a 30%+ drop is 3.7%
+(12%: +0.5 / 5.4 / 10.3%, 8.7%; 15%: +0.1 / 5.8 / 11.6%, 18%).
 
 **Honest read:** it doesn't beat SPY on return. It's a lower-risk way to hold equities,
 with about half the drawdown of SPY at the same volatility. The return edge at the same
@@ -84,7 +90,7 @@ a paid data feed.
 
 ## Forward record
 
-The rules were frozen on 2026-11-27 (`config.FREEZE`). Each month-end signal after that is
+The rules were frozen on 2026-11-27 and re-frozen on 2026-11-30 after the cap change (`config.FREEZE`). Each month-end signal after that is
 appended to `forward_ledger.json`. Commit it each month. Recorded rows are never rewritten.
 If the current code would produce a different signal for a recorded date, the report flags it.
 
