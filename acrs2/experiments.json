@@ -105,5 +105,13 @@
       "status": "FAILED registered bar (2026-11-29; data 2013-01..2026-03, 365k officer/director purchases). Any-buy (~55 S&P stocks/month): 6m +0.9%/yr (t 0.5, 7/13 yrs), 12m +0.6%/yr (t 0.1). Cluster (>=2 insiders, ~14/month): 6m +1.3%/yr (t -0.2), 12m +0.5%/yr (t -2.4). Short horizon is the only hint: any-buy 1m +2.1%/yr (t 1.9), positive 11/14 years and in both regimes (up +1.8%, down +3.8%), cluster 3m +2.3%/yr (t 1.5). Not significant, and 1m was not the registered horizon; not adopted. Candidate for forward-only shadow tracking.",
       "timing_check": "Diagnostic, not a trial (2026-11-29): Form 4 filing delay after the trade, all US filers: median 2 days, 87% within 4 days; S&P 500 purchases (9,396): median 2 days. Excess vs average S&P stock: 4 weeks before the purchase -2.5% (insiders buy after drops); trade -> filing +0.0% median (+0.2% mean): the delay costs almost nothing; 4 weeks after filing -0.3% median (+0.1% mean). The missing edge is not caused by late disclosure."
     }
+  ],
+  "diagnostics": [
+    {
+      "date": "2026-11-29",
+      "name": "execution-delay",
+      "question": "How much does a manual decision delay cost each component?",
+      "result": "Rotation (trade k sessions after the month-end signal): 1 day CAGR 6.09% / max drop -15.9%; 3 days 6.09% / -14.8%; 5 days 5.92% / -17.3%; 10 days 5.47% / -26.2%. Safe window about 3 trading days; beyond a week the crash protection arrives late. Insider purchases (6,195 S&P company-filing days): 21-session excess +0.22% at 1 session, +0.35% at 11; delay does not hurt, but there is no edge to lose. Crash risk: volatility measured a month earlier gives the same crash odds (Q1 12.5% vs 12.4%, Q5 41.4% vs 41.6%)."
+    }
   ]
 }
