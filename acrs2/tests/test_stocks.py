@@ -162,3 +162,25 @@ class CrashRisk(unittest.TestCase):
         self.assertLess(out["crash_p30"].iloc[0], out["crash_p30"].iloc[-1])
         self.assertTrue((out["size_x"] <= 2.0).all() and (out["size_x"] >= 0.25).all())
         self.assertGreater(out["size_x"].iloc[0], 1)          # calm stock -> larger equal-risk size
+
+
+class InsiderLedger(unittest.TestCase):
+    def test_weekend_needs_no_request(self):
+        from datetime import date
+        from acrs2.stocks import insider_ledger as L
+
+        class NoNet:
+            def get(self, url):
+                raise AssertionError("weekend day should not hit the network")
+        self.assertEqual(L.fetch_day(NoNet(), date(2026, 12, 5), {}), [])
+
+    def test_missing_daily_index_403_is_not_an_error(self):
+        from acrs2.stocks import insider_ledger as L
+
+        class Resp:
+            status_code = 403
+            text = ""
+        sec = L.Sec.__new__(L.Sec)
+        sec.gap, sec.last = 0, 0
+        sec.s = type("S", (), {"get": lambda self, url, timeout=60: Resp()})()
+        self.assertIsNone(sec.get("https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261225.idx"))

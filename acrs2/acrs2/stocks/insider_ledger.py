@@ -49,8 +49,8 @@ class Sec:
                 time.sleep(wait)
             self.last = time.time()
             r = self.s.get(url, timeout=60)
-            if r.status_code == 404:
-                return None
+            if r.status_code == 404 or (r.status_code == 403 and "/daily-index/" in url):
+                return None                           # SEC answers a missing daily index with 403
             if r.status_code in (429, 503):
                 time.sleep(5 * (attempt + 1))
                 continue
@@ -106,6 +106,8 @@ def parse_form4(text):
 
 def fetch_day(sec, d, members):
     """All officer/director purchases filed on day d for S&P 500 issuers (None if no index yet)."""
+    if d.weekday() >= 5:
+        return []                                     # no filings are accepted on weekends
     entries = day_index(sec, d)
     if entries is None:
         return None
@@ -159,6 +161,8 @@ def update(today=None):
             led = pd.concat([led, new.astype(str)], ignore_index=True)
             added += len(new)
         state["last_day"] = d.isoformat()
+        led.to_csv(LEDGER, index=False)               # save after every day, so a later error loses nothing
+        STATE.write_text(json.dumps(state, indent=1))
         d += timedelta(days=1)
     led.to_csv(LEDGER, index=False)
     STATE.write_text(json.dumps(state, indent=1))
