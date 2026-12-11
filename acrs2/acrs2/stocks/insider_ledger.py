@@ -29,9 +29,11 @@ LEDGER = PKG / "insider_ledger.csv"
 STATE = PKG / "insider_ledger_state.json"
 START = date(2026, 11, 30)            # first filing day of the forward record
 BENCH = "RSP"
-IDX = "https://www.sec.gov/Archives/edgar/daily-index/{y}/QTR{q}/form.{d}.idx"
+IDX = "https://www.sec.gov/Archives/edgar/daily-index/{y}/QTR{q}/{kind}.{d}.idx"
+LISTING = "https://www.sec.gov/Archives/edgar/daily-index/{y}/QTR{q}/index.json"
 DOC = "https://www.sec.gov/Archives/{path}"
-LINE = re.compile(r"^(\S+(?: \S+)?)\s{2,}(.+?)\s{2,}(\d+)\s+(\d{8})\s+(\S+)\s*$")
+LINE = re.compile(r"^(\S+(?: \S+)?)\s{2,}(.+?)\s{2,}(\d+)\s+(\d{8})\s+(\S+)\s*$")          # form.idx
+LINE_CO = re.compile(r"^(.+?)\s{2,}(\S+(?: \S+)?)\s{2,}(\d+)\s+(\d{8})\s+(\S+)\s*$")       # company.idx
 COLS = ["filed", "ticker", "company", "owner", "owner_cik", "role", "trans_date", "shares", "price",
         "value", "accession", "recorded_at"]
 
@@ -50,7 +52,7 @@ class Sec:
             self.last = time.time()
             r = self.s.get(url, timeout=60)
             if r.status_code == 404 or (r.status_code == 403 and "/daily-index/" in url):
-                return None                           # SEC answers a missing daily index with 403
+                return None                           # SEC answers a missing file with 403; callers decide what that means
             if r.status_code in (429, 503):
                 time.sleep(5 * (attempt + 1))
                 continue
@@ -59,17 +61,43 @@ class Sec:
         return None
 
 
-def day_index(sec, d):
+class NotPublishedYet(Exception):
+    """SEC has not posted this day's index and no later day either: try again next run."""
+
+
+def _listing(sec, d):
     q = (d.month - 1) // 3 + 1
-    txt = sec.get(IDX.format(y=d.year, q=q, d=d.strftime("%Y%m%d")))
+    txt = sec.get(LISTING.format(y=d.year, q=q))
     if txt is None:
-        return None                                   # weekend, holiday, or not published yet
-    rows = []
-    for line in txt.splitlines():
-        m = LINE.match(line)
-        if m and m.group(1) in ("4", "4/A"):
-            rows.append({"form": m.group(1), "cik": int(m.group(3)), "path": m.group(5)})
-    return rows
+        return set()
+    return {x["name"] for x in json.loads(txt)["directory"]["item"]}
+
+
+def day_index(sec, d):
+    """Form 4 entries filed on day d, from SEC's daily index.
+
+    SEC posts form.YYYYMMDD.idx and/or company.YYYYMMDD.idx (from 2026-12-07 only the
+    company version). The quarter's listing decides: a day with neither file is a market
+    holiday only if a later day is already listed; otherwise it is not published yet.
+    """
+    names = _listing(sec, d)
+    tag = d.strftime("%Y%m%d")
+    q = (d.month - 1) // 3 + 1
+    for kind, rx, form_g, cik_g, path_g in (("form", LINE, 1, 3, 5), ("company", LINE_CO, 2, 3, 5)):
+        if f"{kind}.{tag}.idx" in names:
+            txt = sec.get(IDX.format(y=d.year, q=q, kind=kind, d=tag))
+            if txt is None:
+                raise RuntimeError(f"{kind}.{tag}.idx is listed by SEC but could not be read")
+            rows = []
+            for line in txt.splitlines():
+                m = rx.match(line)
+                if m and m.group(form_g) in ("4", "4/A"):
+                    rows.append({"form": m.group(form_g), "cik": int(m.group(cik_g)), "path": m.group(path_g)})
+            return rows
+    later = any(n.split(".")[1][:8] > tag for n in names if n.count(".") >= 2 and n.split(".")[1][:8].isdigit())
+    if later:
+        return None                                   # holiday: SEC posted later days but not this one
+    raise NotPublishedYet(tag)
 
 
 def _t(node, path):
@@ -150,9 +178,10 @@ def update(today=None):
     d = date.fromisoformat(state["last_day"]) + timedelta(days=1)
     added = 0
     while d < today:                                  # a day's index is complete only after that day
-        rows = fetch_day(sec, d, members)
-        if rows is None and d.weekday() < 5 and (today - d).days <= 1:
-            break                                     # weekday index not published yet: try next run
+        try:
+            rows = fetch_day(sec, d, members)
+        except NotPublishedYet:
+            break                                     # index not posted yet: the next run picks it up
         stamp = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC")
         new = pd.DataFrame([{**r, "recorded_at": stamp} for r in (rows or [])], columns=COLS)
         if len(new):

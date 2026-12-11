@@ -184,3 +184,30 @@ class InsiderLedger(unittest.TestCase):
         sec.gap, sec.last = 0, 0
         sec.s = type("S", (), {"get": lambda self, url, timeout=60: Resp()})()
         self.assertIsNone(sec.get("https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261225.idx"))
+
+    def _fake_sec(self, names, files):
+        import json as _j
+        from acrs2.stocks import insider_ledger as L
+
+        class F:
+            def get(self, url):
+                if url.endswith("index.json"):
+                    return _j.dumps({"directory": {"item": [{"name": n} for n in names]}})
+                for k, v in files.items():
+                    if url.endswith(k):
+                        return v
+                return None
+        return F()
+
+    def test_company_index_fallback_and_holiday_logic(self):
+        from datetime import date
+        from acrs2.stocks import insider_ledger as L
+        co = ("Company Name   Form Type   CIK   Date Filed   File Name\n" + "-" * 40 + "\n"
+              "ACME CORP     4     320193     20261207     edgar/data/320193/0001-26-1.txt\n"
+              "ACME CORP     8-K   320193     20261207     edgar/data/320193/0001-26-2.txt\n")
+        sec = self._fake_sec(["company.20261207.idx", "company.20261208.idx"], {"company.20261207.idx": co})
+        rows = L.day_index(sec, date(2026, 12, 7))
+        self.assertEqual([(r["form"], r["cik"]) for r in rows], [("4", 320193)])
+        self.assertIsNone(L.day_index(self._fake_sec(["company.20261208.idx"], {}), date(2026, 12, 4)))   # holiday
+        with self.assertRaises(L.NotPublishedYet):
+            L.day_index(self._fake_sec(["company.20261207.idx"], {}), date(2026, 12, 8))                 # not yet
