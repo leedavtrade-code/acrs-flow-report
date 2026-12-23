@@ -652,9 +652,11 @@ def main():
     members = sp500(s)
     crumb = yahoo_auth(s)
     if not crumb:
-        print('warning: Yahoo sign-in refused; earnings dates and insiders not checked this run')
-    earnings = fetch_earnings(s, crumb, sorted({*live, *fresh})) if crumb else {}
-    insiders = fetch_insiders(s, crumb, sorted({*live, *fresh, *members})) if crumb else {}
+        raise SystemExit('Yahoo sign-in refused; nothing written. Run again in a few minutes, missed signals are picked up.')
+    earnings = fetch_earnings(s, crumb, sorted({*live, *fresh}))
+    insiders = fetch_insiders(s, crumb, sorted({*live, *fresh, *members}))
+    if len(insiders) < 0.9 * len(members):
+        raise SystemExit(f'insider data loaded for only {len(insiders)} stocks; nothing written. Run again in a few minutes.')
     bars = fetch_all(s, sorted({'SPY', *live, *fresh, *members, *(r['ticker'] for r in ledger)}))
     sec_to = add_sec(insiders, sec_ledger())
     if not bars['SPY']:
