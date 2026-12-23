@@ -61,6 +61,14 @@
       "variants": 0,
       "status": "proposed",
       "evidence": "Post-mortem 2026-10-08: Setup C is 209 of 330 backtest trades for about 0 R in total (+4.6R; -21.3R without its best 3). Not yet run as a portfolio-level A/B in the builder - slot competition means per-trade R does not settle it. variants stays 0 until it is run."
+    },
+    {
+      "id": "pick-card-clear-filter",
+      "hypothesis": "Of the triggers ACRS allows (its 14-day earnings block applies to both books), taking only those labelled Clear (not below MA50, not in the top volatility fifth of the S&P 500, not correlated 0.80+ with a paper holding) gives a shallower worst drop than taking all of them, without giving up return",
+      "variants": 1,
+      "status": "forward-test",
+      "decided": null,
+      "evidence": "Registered 2026-12-22 before any signal was scored; no backtest was run. Two $10,000 paper books from 2026-12-23 (picks/pick_cards.py, rules pc-v1.0). Judged once, on or after 2027-12-23, with 30+ closed trades in both: propose adoption only if the Clear book's worst drop is at least 2.0 points shallower and its yearly return is no more than 1.0 point lower. Insider buying is shown on the cards and logged with each signal but is not part of the label (it failed ACRS2 trial 11)."
     }
   ]
 }
