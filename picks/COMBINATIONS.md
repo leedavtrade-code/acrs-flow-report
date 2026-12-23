@@ -73,3 +73,42 @@ times, unable to meet demand. Buy at the second open after the call, hold 63 ses
 
 Large and small separately: 4 tests. Explore 2013 to 2019: after-cost mean above 0 and before-cost t of 2.0+. Confirm 2008 to 2012 and 2020 to 2026: after-cost mean above 0 in both,
 pooled after-cost t of 2.13+.
+
+## Attempts to break the CEO/CFO result (after the fact)
+
+| Check | Outcome |
+|---|---|
+| Same stocks, dates shifted by -120, -60, +40, +80 sessions | nothing positive (-0.63%, -0.46%, +0.24%, -0.03%; t 1.0 or less) |
+| Filing dates against a second dataset, since mid-2020 | 97.6% identical, 101,927 rows |
+| By year, before costs | positive in 19 of 21 years (not 2018, 2020) |
+| By daily volume $2-5M / $5-15M / $15-50M | +1.22% / +1.44% / +1.13%, all t above 3 |
+| Without the best 1% of trades | average falls from 1.07% to 0.65% a trade; 53% of trades win |
+| When it happens, 2020 to 2026 | +2.29% overnight before the first open (missed), +0.93% that day, +0.60% days 2-5, +0.32% days 6-10, nothing after |
+
+## Round 3 result
+
+**A. Account simulation: not useful by the written rule.** 1,910 trades, 2006 to 2026, price only.
+
+| Round-trip cost | Per year | Worst drop |
+|---|---|---|
+| 0.3% | +11.8% | -46% |
+| 0.6% | +8.8% | -47% |
+| 1.0% | +4.9% | -52% |
+| 1.5% | +0.2% | -59% |
+| IWM | +6.7% | -59% |
+| SPY | +8.7% | |
+
+At 1.0% it returns less than IWM. It breaks even with IWM at a cost of roughly 0.8%.
+
+**B. Earnings-call shortages: nothing goes forward.** Explore years, 63 sessions, before costs: company small -0.35% (t -0.26), company large -0.24% (t -0.28),
+industry small -1.97% (t -2.74), industry large -0.46% (t -0.71). Confirmation years not opened. This tests companies and industries talking about shortages; it does
+not trace a named customer to a named supplier.
+
+## Final answer (56 hypotheses, 3 rounds)
+
+Insider buying does not become a useful quarterly stock-picking signal when combined with momentum, value, quality, buybacks, earnings, fund buying or all of them together.
+A CEO or CFO buying at a smaller company does move the price for about 10 sessions, and that is real, but most of it is gone before the next open and
+the rest is about the size of trading costs. Nothing here is good enough to add to ACRS. No further splits of this data should be tried: they would be luck.
+
+Scripts: `picks/backtest/r1_*`, `r2*`, `r3*`, run after the steps in BACKTEST.md (also fetch `stock_split_events`, `stock_profile` and
+`stock_earning_call_transcripts` from defeatbeta; `iwm.pkl` is IWM's daily close by date).
