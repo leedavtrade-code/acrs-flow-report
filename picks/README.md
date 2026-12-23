@@ -45,7 +45,7 @@ and the append-only `picks/gems_record.json`. Nothing feeds the ACRS shortlist.
 | Profit, cash flow, growth, debt, 50-day trend, liquidity | ours |
 | Not included: earnings-call shortages, new fund positions, Congress, social debate | Barebone uses them; no reliable free feed is wired in |
 
-**Registered 2026-12-22, before any outcome was known.** No backtest was run. Hypothesis: the top 10 beat IWM over the
+**Registered 2026-12-22, before any outcome was known.** A backtest of the insider rule, run the day after, **failed**: see [BACKTEST.md](BACKTEST.md). Hypothesis: the top 10 beat IWM over the
 next 63 sessions. Every stock that passes the gates is recorded, gem or not, at most once per 126 sessions.
 Judged once, on or after 2027-12-23. Pass: 40+ gems with a 63-session result, mean excess t-stat 2.5+, positive median,
 and gems ahead of the stocks that only passed. This is a separate sleeve, so it does not count towards the
