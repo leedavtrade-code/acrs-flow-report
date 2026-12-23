@@ -27,3 +27,27 @@ Registered as `pick-card-clear-filter` in `ml/experiments.json`, with the pass r
 **Insider buying** is context only: it failed ACRS2 trial 11. Source is Yahoo's Form 4 feed, which misses some
 filings; ACRS2's SEC ledger fills the gaps for the days it covers. Dates are trade dates, not filing dates.
 Holder changes come from quarterly 13F filings and are up to 45 days old when published.
+
+# Hidden gems
+
+```
+python picks/gems.py                          # weekly, about a minute
+python -m unittest picks/test_gems.py
+```
+
+Our own model (`hg-v1.0`) for leads outside the S&P 500. Writes `ACRS_Hidden_Gems.html`, `picks/gems.json`
+and the append-only `picks/gems_record.json`. Nothing feeds the ACRS shortlist.
+
+| Part | From |
+|---|---|
+| Open-market insider buys only; stronger when several buy together, in size, after a drop | logic Barebone AI describes publicly |
+| 6 analysts or fewer, extra point for 3 or fewer | ours: that is what makes a stock overlooked |
+| Profit, cash flow, growth, debt, 50-day trend, liquidity | ours |
+| Not included: earnings-call shortages, new fund positions, Congress, social debate | Barebone uses them; no reliable free feed is wired in |
+
+**Registered 2026-12-22, before any outcome was known.** No backtest was run. Hypothesis: the top 10 beat IWM over the
+next 63 sessions. Every stock that passes the gates is recorded, gem or not, at most once per 126 sessions.
+Judged once, on or after 2027-12-23. Pass: 40+ gems with a 63-session result, mean excess t-stat 2.5+, positive median,
+and gems ahead of the stocks that only passed. This is a separate sleeve, so it does not count towards the
+ACRS trial total in `ml/experiments.json`. ACRS2 trial 11 (insider buying) failed on S&P 500 stocks; this universe was not tested.
+Changing a gate, check or `TOP_N` means a new version and a new record.

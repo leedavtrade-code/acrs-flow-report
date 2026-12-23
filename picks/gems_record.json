@@ -1,0 +1,346 @@
+[
+ {
+  "ticker": "LRN",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 6,
+  "price": 82.04,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "KRT",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 6,
+  "price": 35.87,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "NAT",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 6,
+  "price": 7.39,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "NGS",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 6,
+  "price": 31.7,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "STC",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 6,
+  "price": 45.87,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "IMMR",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 5,
+  "price": 9.43,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "XPRO",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 5,
+  "price": 10.74,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "DOX",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 5,
+  "price": 46.47,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "STRA",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 5,
+  "price": 52.05,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "PRLB",
+  "on": "2026-12-22",
+  "gem": true,
+  "score": 5,
+  "price": 77.01,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "NPB",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 13.55,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "TFIN",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 49.57,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "CRMD",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 5.92,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "UPBD",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 31.65,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "OXM",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 23.05,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "SONO",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 20.57,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "GOOD",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 8.75,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "APC",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 16.75,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "LPG",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 49.37,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "TTMI",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 69.57,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "TBBK",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 44.76,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "INOD",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 32.22,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "SANM",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 4,
+  "price": 176.96,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "RBCAA",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 3,
+  "price": 75.37,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "FISI",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 3,
+  "price": 34.57,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "HHH",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 3,
+  "price": 73.55,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "CACC",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 3,
+  "price": 453.04,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "ECVT",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 3,
+  "price": 9.78,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "BFC",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 3,
+  "price": 117.67,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "TRTX",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 2,
+  "price": 6.8,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "NTB",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 2,
+  "price": 50.84,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "GPRE",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 2,
+  "price": 12.65,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "COFS",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 2,
+  "price": 30.68,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "LINC",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 2,
+  "price": 27.03,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "FRME",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 2,
+  "price": 32.87,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "BHRB",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 2,
+  "price": 63.27,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "BBT",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 2,
+  "price": 26.84,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "ESE",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 2,
+  "price": 225.63,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "LKFN",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 1,
+  "price": 51.5,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "HBCP",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 1,
+  "price": 55.91,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "AVO",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 1,
+  "price": 11.19,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "FSBC",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 1,
+  "price": 36.91,
+  "model": "hg-v1.0"
+ },
+ {
+  "ticker": "CVBF",
+  "on": "2026-12-22",
+  "gem": false,
+  "score": 1,
+  "price": 19.5,
+  "model": "hg-v1.0"
+ }
+]

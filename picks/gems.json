@@ -1,0 +1,3389 @@
+{
+ "version": "hg-v1.0",
+ "asof": "2026-12-22",
+ "scanned": 2158,
+ "rows": [
+  {
+   "ticker": "LRN",
+   "name": "Stride, Inc.",
+   "sector": "Consumer Defensive",
+   "industry": "Education & Training Services",
+   "about": "Stride, Inc., a technology company, provides an educational platform to deliver proprietary and third-party curriculum, software systems, and educational services in the United States. The company offers online coursework and content in software engineering, healthcare, and medical fields, as well as state customized versions of those courses, electives, and instructional supports; end-to-end platform includes single sign-on capability for content management, learning management, student information, data reporting and analytics, and various support systems that provides an educational experie",
+   "cap": 3449687808,
+   "price": 82.04,
+   "vol": 0.3477502961313928,
+   "score": 6,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$49.9M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 10% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "2 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+3%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "9.4%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "37% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+3.4%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 49907455,
+    "sold": 0,
+    "buyers": [
+     "Haggart Dylan G.",
+     "Shepherd Brian A."
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-12-10",
+    "avg_price": 77.28854519465597,
+    "roles": {
+     "Shepherd Brian A.": "Director",
+     "Haggart Dylan G.": "Director"
+    }
+   },
+   "short_float": 0.2836
+  },
+  {
+   "ticker": "KRT",
+   "name": "Karat Packaging Inc.",
+   "sector": "Consumer Cyclical",
+   "industry": "Packaging & Containers",
+   "about": "Karat Packaging Inc., together with its subsidiaries, engages in the manufacture and distribution of single-use disposable products in plastic, paper, biopolymer-based, and other compostable forms used in various restaurant and foodservice settings. It offers food and take-out containers, bags, boxes, tableware, cups, lids, cutlery, straws, specialty beverage ingredients, gloves, utensils, janitorial and warehouse supplies, and other products under the Karat Earth brand. The company also distributes food and beverage items, such as syrups, boba tea, and coffee drinks; and provides new product ",
+   "cap": 717551616,
+   "price": 35.87,
+   "vol": 0.9531224793162058,
+   "score": 6,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$1.1M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 36% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Yu Alan"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "2 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+8%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "5.8%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "35% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-12.7%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 1142979,
+    "sold": 0,
+    "buyers": [
+     "Yu Alan"
+    ],
+    "together": 1,
+    "boss": [
+     "Yu Alan"
+    ],
+    "last": "2026-12-03",
+    "avg_price": 34.74100303951368,
+    "roles": {
+     "Yu Alan": "Chief Executive Officer",
+     "Guo Jian": "Chief Financial Officer"
+    }
+   },
+   "short_float": 0.0678
+  },
+  {
+   "ticker": "NAT",
+   "name": "Nordic American Tankers Limited",
+   "sector": "Energy",
+   "industry": "Oil & Gas Midstream",
+   "about": "Nordic American Tankers Limited, a tanker company, owns, operates, and charters double-hull tankers in Bermuda and internationally. As of December 31, 2025, the company fleet consisted of 20 Suezmax crude oil tankers. It serves oil companies, oil traders, and other entities requiring crude oil transportation services. The company was formerly known as Nordic American Tanker Shipping Limited and changed its name to American Tankers Limited in June, 2011. The company was incorporated in 1995 and is based in Hamilton, Bermuda.",
+   "cap": 1564837376,
+   "price": 7.39,
+   "vol": 0.5189131864971623,
+   "score": 6,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$1.4M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 22% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "2 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+35%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "5.8%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "87% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+9.5%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 1374000,
+    "sold": 0,
+    "buyers": [
+     "Hansson Alexander"
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-12-01",
+    "avg_price": 6.87,
+    "roles": {
+     "Hansson Alexander": "Director"
+    }
+   },
+   "short_float": 0.0987
+  },
+  {
+   "ticker": "NGS",
+   "name": "Natural Gas Services Group, Inc.",
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "about": "Natural Gas Services Group, Inc. provides natural gas compression equipment, flares and related assets; and electric compression equipment, technology and services to the energy industry in the United States. The company rents, designs, installs, service, and maintains natural gas engine and electric motor drive compressors for oil and gas production and processing facilities. It also designs and assembles compressor units for rental; and designs, engineers, and sells compressor components. In addition, the company provides aftermarket services for its compressors; and services related to the ",
+   "cap": 409105888,
+   "price": 31.7,
+   "vol": 0.44350802840962417,
+   "score": 6,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$135K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 24% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Jacobs Justin C"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "3 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+41%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "-10.6%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "114% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+5.7%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 135172,
+    "sold": 0,
+    "buyers": [
+     "Jacobs Justin C",
+     "Tringali Donald J"
+    ],
+    "together": 2,
+    "boss": [
+     "Jacobs Justin C"
+    ],
+    "last": "2026-11-16",
+    "avg_price": 28.76,
+    "roles": {
+     "Jacobs Justin C": "Chief Executive Officer",
+     "Tringali Donald J": "Director"
+    }
+   },
+   "short_float": 0.0508
+  },
+  {
+   "ticker": "STC",
+   "name": "Stewart Information Services Corporation",
+   "sector": "Financial Services",
+   "industry": "Insurance - Property & Casualty",
+   "about": "Stewart Information Services Corporation, through its subsidiaries, provides title insurance and real estate transaction related services in the United States and internationally. The company engages in searching, examining, closing, and insuring the condition of the title to real property. It also offers home and personal insurance services; services for tax-deferred exchanges; and digital customer engagement platform services. In addition, the company provides appraisal management, online notarization and closing, credit and real estate information, and search and valuation management servic",
+   "cap": 1400258944,
+   "price": 45.87,
+   "vol": 0.511039284502653,
+   "score": 6,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "5 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$461K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 34% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Eppinger Frederick H"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+13%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "4.1%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "47% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+0.1%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 460970,
+    "sold": 0,
+    "buyers": [
+     "Eppinger Frederick H",
+     "Apel Thomas G",
+     "Bradley Clifford Allen Jr",
+     "Corey William S Jr",
+     "Matz Deborah Jane"
+    ],
+    "together": 5,
+    "boss": [
+     "Eppinger Frederick H"
+    ],
+    "last": "2026-10-26",
+    "avg_price": 46.097,
+    "roles": {
+     "Eppinger Frederick H": "Chief Executive Officer",
+     "Bradley Clifford Allen Jr": "Director",
+     "Apel Thomas G": "Director",
+     "Matz Deborah Jane": "Director",
+     "Corey William S Jr": "Director"
+    }
+   },
+   "short_float": 0.0596
+  },
+  {
+   "ticker": "IMMR",
+   "name": "Immersion Corporation",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "about": "Immersion Corporation, together with its subsidiaries, engages in the business of intellectual property (IP) that engages user sense of touch when operating digital devices in North America, Europe, and Asia. It operates through two segments, Immersion and Barnes & Noble Education. The company offers software, related tools, and technical assistance related to integrating its patented technology; educational content and general merchandise, and digital and physical textbooks through its bookstore locations, including virtual bookstores, and bookstore-affiliated e-commerce websites; and marketi",
+   "cap": 314247968,
+   "price": 9.43,
+   "vol": 0.4366267966022843,
+   "score": 5,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$293K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 8% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Singer Eric B."
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "1 analyst"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+3%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "33.8%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "23% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+31.6%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 292800,
+    "sold": 0,
+    "buyers": [
+     "Singer Eric B."
+    ],
+    "together": 1,
+    "boss": [
+     "Singer Eric B."
+    ],
+    "last": "2026-10-07",
+    "avg_price": 7.1414634146341465,
+    "roles": {
+     "Singer Eric B.": "Chief Executive Officer"
+    }
+   },
+   "short_float": 0.1177
+  },
+  {
+   "ticker": "XPRO",
+   "name": "Expro Ltd",
+   "sector": "Energy",
+   "industry": "Oil & Gas Equipment & Services",
+   "about": "Expro Ltd provides energy services in North and Latin America, Europe and Sub-Saharan Africa, the Middle East and North Africa, and the Asia-Pacific. It provides well construction products and services, such as technology solutions in tubular running services, tubular products, cementing, drilling, and wellbore cleanup; and well management services comprising well flow management, subsea well access, and well intervention and integrity solutions. The company serves exploration and production companies in onshore and offshore environments. Expro Ltd was formerly known as Expro Group Holdings N.",
+   "cap": 1200657792,
+   "price": 10.74,
+   "vol": 0.6580485444348446,
+   "score": 5,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$360K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 42% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Jardon Michael David"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+7%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "14.8%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "23% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-20.3%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 359714,
+    "sold": 0,
+    "buyers": [
+     "Jardon Michael David",
+     "Drummond Robert Wayne Jr"
+    ],
+    "together": 2,
+    "boss": [
+     "Jardon Michael David"
+    ],
+    "last": "2026-12-17",
+    "avg_price": 10.277542857142857,
+    "roles": {
+     "Drummond Robert Wayne Jr": "Director",
+     "Jardon Michael David": "Chief Executive Officer"
+    }
+   },
+   "short_float": 0.0683
+  },
+  {
+   "ticker": "DOX",
+   "name": "Amdocs Limited",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "about": "Amdocs Limited, through its subsidiaries, provides software and services to communications, entertainment, media, and other service providers worldwide. It designs, develops, operates, implements, supports, and markets open and modular cloud offering. The company also provides CES25, a telco-native, GenAI-led customer experience suite, spanning business, and operations and network domains that is embedded with AI and related tools. In addition, it offers GenAI agents, and which include Customer Engagement Platform, a telecom-specific customer relationship management (CRM) solution; Amdocs Mone",
+   "cap": 4755444224,
+   "price": 46.47,
+   "vol": 0.7652783991962013,
+   "score": 5,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "7 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$754K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 33% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "3 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+4%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "12.8%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "33% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-5.8%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 754441,
+    "sold": 717986,
+    "buyers": [
+     "Gardner Adrian",
+     "Genish Amos",
+     "Gelman Eliahu",
+     "De La Vega Rafael",
+     "Kanouff Yvette Marie",
+     "Macdonald John Anthony",
+     "Davis Sarah Ruth"
+    ],
+    "together": 7,
+    "boss": [],
+    "last": "2026-11-12",
+    "avg_price": 42.58048312450615,
+    "roles": {
+     "De La Vega Rafael": "Director",
+     "Gardner Adrian": "Director",
+     "Morali Veronique": "Director",
+     "Macdonald John Anthony": "Director",
+     "Kanouff Yvette Marie": "Director",
+     "Gelman Eliahu": "Director",
+     "Genish Amos": "Director",
+     "Davis Sarah Ruth": "Director"
+    }
+   },
+   "short_float": 0.092700005
+  },
+  {
+   "ticker": "STRA",
+   "name": "Strategic Education, Inc.",
+   "sector": "Consumer Defensive",
+   "industry": "Education & Training Services",
+   "about": "Strategic Education, Inc. provides education services through campus-based and online post-secondary education, and programs to develop job-ready skills. The company operates through three segments: U.S. Higher Education, Australia/New Zealand, and Education Technology Services. It operates Strayer University that offers undergraduate and graduate degree programs in business, criminal justice, education, health services, information technology, and public administration at physical campuses located in the eastern United States, as well as through online; non-degree web and mobile application d",
+   "cap": 1138964736,
+   "price": 52.05,
+   "vol": 0.6297902162065153,
+   "score": 5,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$163K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 40% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "2 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+2%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "13.0%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "7% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-14.5%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 163118,
+    "sold": 0,
+    "buyers": [
+     "Thawley Michael",
+     "Slocum William J"
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-11-10",
+    "avg_price": 51.9484076433121,
+    "roles": {
+     "Thawley Michael": "Director",
+     "Slocum William J": "Director"
+    }
+   },
+   "short_float": 0.105
+  },
+  {
+   "ticker": "PRLB",
+   "name": "Proto Labs, Inc.",
+   "sector": "Industrials",
+   "industry": "Metal Fabrication",
+   "about": "Proto Labs, Inc., together with its subsidiaries, operates as a digital manufacturer of custom parts in the United States and Europe. It offers manufacturing services, such as molding, computer numerical control machining, 3D printing, and sheet metal to developers, engineers, and supply chain teams. The company was incorporated in 1999 and is headquartered in Maple Plain, Minnesota.",
+   "cap": 1838373248,
+   "price": 77.01,
+   "vol": 0.6380029686550935,
+   "score": 5,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$101K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 30% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+14%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "2.1%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "1% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+5.8%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 101230,
+    "sold": 0,
+    "buyers": [
+     "Krishna Suresh",
+     "Gawlick Rainer"
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-11-03",
+    "avg_price": 68.8639455782313,
+    "roles": {
+     "Gawlick Rainer": "Director",
+     "Krishna Suresh": "Officer and Director"
+    }
+   },
+   "short_float": 0.0347
+  },
+  {
+   "ticker": "NPB",
+   "name": "Northpointe Bancshares, Inc.",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Northpointe Bancshares, Inc. operates as the bank holding company for Northpointe Bank provides various banking products and services in the United States. It operates through two segments: Mortgage Purchase Program and Retail Banking. The company offers digital deposit banking, such as noninterest-bearing accounts, savings, money-market demand accounts, and certificates of deposits; personal and business banking; and health saving accounts; home loans; mortgage purchase program; residential mortgage lending; and custodial deposit services. Northpointe Bancshares, Inc. was incorporated in 1998",
+   "cap": 468583936,
+   "price": 13.55,
+   "vol": 0.24433817060427557,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "4 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$1.8M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 8% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Williams Charles Alan"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "3 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "-13%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-8.8%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 1836062,
+    "sold": 68815,
+    "buyers": [
+     "Williams Charles Alan",
+     "Boer Carrie L",
+     "Long Joseph B",
+     "Chaudhary Rajeev Kumar"
+    ],
+    "together": 4,
+    "boss": [
+     "Williams Charles Alan"
+    ],
+    "last": "2026-12-15",
+    "avg_price": 15.365821407649175,
+    "roles": {
+     "Hood Rodney E.": "Director",
+     "Chaudhary Rajeev Kumar": "Director",
+     "Williams Charles Alan": "Chief Executive Officer",
+     "Boer Carrie L": "Director",
+     "Long Joseph B": "Chief Operating Officer"
+    }
+   },
+   "short_float": 0.0313
+  },
+  {
+   "ticker": "TFIN",
+   "name": "Triumph Financial, Inc.",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Triumph Financial, Inc., a financial holding company, provides banking, factoring, payments, and intelligence services in the United States. It offers deposit products, including checking, savings, money market, and certificates of deposit; and loan products, such as commercial real estate, commercial construction, land, and land development, residential real estate, agriculture, and consumer loans, as well as commercial and industrial loans, equipment loans, asset-based loans, business loans for working capital and operational purposes, and liquid credit loans. The company also provides elect",
+   "cap": 1185789184,
+   "price": 49.57,
+   "vol": 0.2976330999120272,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$2.3M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 24% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+19%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-13.9%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 2294338,
+    "sold": 1711443,
+    "buyers": [
+     "Sepulveda Carlos M",
+     "Anderson Charles Albert"
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-12-15",
+    "avg_price": 49.446939655172415,
+    "roles": {
+     "Sepulveda Carlos M": "Director",
+     "Anderson Charles Albert": "Director"
+    }
+   },
+   "short_float": 0.101
+  },
+  {
+   "ticker": "CRMD",
+   "name": "CorMedix Inc.",
+   "sector": "Healthcare",
+   "industry": "Biotechnology",
+   "about": "CorMedix Inc., a biopharmaceutical company, focuses on developing and commercializing therapeutic products for life-threatening diseases and conditions in the United States. Its lead product candidate is DefenCath, an antimicrobial catheter lock solution to reduce the incidence of catheter-related bloodstream infections in adult patients with kidney failure. CorMedix Inc. was formerly known as Picton Holding Company, Inc. and changed its name to CorMedix, Inc. in January 2007. The company was incorporated in 2006 and is based in Parsippany, New Jersey.",
+   "cap": 470862752,
+   "price": 5.92,
+   "vol": 0.8390379165708907,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "3 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$588K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 44% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Todisco Joseph"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "-48%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "32% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-1.5%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 588195,
+    "sold": 0,
+    "buyers": [
+     "Todisco Joseph",
+     "Kaplan Myron",
+     "Lefkowitz Steven W"
+    ],
+    "together": 3,
+    "boss": [
+     "Todisco Joseph"
+    ],
+    "last": "2026-11-19",
+    "avg_price": 4.841111111111111,
+    "roles": {
+     "Blum Susan": "Chief Financial Officer",
+     "Lefkowitz Steven W": "Director",
+     "Kaplan Myron": "Director",
+     "Todisco Joseph": "Chief Executive Officer"
+    }
+   },
+   "short_float": 0.2101
+  },
+  {
+   "ticker": "UPBD",
+   "name": "Upbound Group, Inc.",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "about": "Upbound Group, Inc., a technology and data-driven company, provides financial solutions in the United States, Puerto Rico, and Mexico. It operates through four segments: Acima, Rent-A-Center, Brigit, and Mexico. The company also provides furniture, including mattresses, tires, consumer electronics, appliances, tools, handbags, computers, and accessories. In addition, it offers merchandise on an installment sales basis; and the lease-to-own transaction to consumers who do not qualify for traditional financing, the lease-to-own transaction through staffed or unstaffed kiosks located in third-par",
+   "cap": 1845270272,
+   "price": 31.65,
+   "vol": 0.6150174044068988,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "9 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$2.1M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 11% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Karam Fahmi, Khouri Halim"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "-2%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "217% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+28.2%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 2138509,
+    "sold": 0,
+    "buyers": [
+     "Brown Jeffrey J.",
+     "Karam Fahmi",
+     "Lewis Harold G",
+     "Marino Glenn P.",
+     "Khouri Halim",
+     "Wooters Rebecca",
+     "Kumar Balaji",
+     "Langenstein Molly",
+     "Jain Charu"
+    ],
+    "together": 9,
+    "boss": [
+     "Karam Fahmi",
+     "Khouri Halim"
+    ],
+    "last": "2026-11-18",
+    "avg_price": 23.399301908263304,
+    "roles": {
+     "Lewis Harold G": "Director",
+     "Jain Charu": "Director",
+     "Karam Fahmi": "Chief Executive Officer",
+     "Wooters Rebecca": "Officer",
+     "Brown Jeffrey J.": "Director",
+     "Marino Glenn P.": "Director",
+     "Langenstein Molly": "Director",
+     "Khouri Halim": "Chief Financial Officer",
+     "Kumar Balaji": "Chief Technology Officer"
+    }
+   },
+   "short_float": 0.16450001
+  },
+  {
+   "ticker": "OXM",
+   "name": "Oxford Industries, Inc.",
+   "sector": "Consumer Cyclical",
+   "industry": "Apparel Manufacturing",
+   "about": "Oxford Industries, Inc., an apparel company, designs, sources, markets, and distributes lifestyle products worldwide. The company offers men's and women's sportswear and related products under the Tommy Bahama brand; and women's and girls' dresses and sportswear, scarves, bags, jewelry, and belts, as well as children's apparel, swim, footwear, and licensed products under the Lilly Pulitzer brand. It also licenses Tommy Bahama brand for various products, such as indoor and outdoor furniture, beach chairs, bedding and bath linens, fabrics, leather goods and gifts, headwear, hosiery, sleepwear, s",
+   "cap": 345649920,
+   "price": 23.05,
+   "vol": 0.5303361330572611,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$393K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 18% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Chubb Thomas Caldecot Iii"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "3 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "-4%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "17.9%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "103% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-12.2%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 393271,
+    "sold": 0,
+    "buyers": [
+     "Ruperto Frank A.",
+     "Chubb Thomas Caldecot Iii"
+    ],
+    "together": 2,
+    "boss": [
+     "Chubb Thomas Caldecot Iii"
+    ],
+    "last": "2026-12-15",
+    "avg_price": 25.129137380191693,
+    "roles": {
+     "Chubb Thomas Caldecot Iii": "Chief Executive Officer",
+     "Ruperto Frank A.": "Officer"
+    }
+   },
+   "short_float": 0.53029996
+  },
+  {
+   "ticker": "SONO",
+   "name": "Sonos, Inc.",
+   "sector": "Technology",
+   "industry": "Consumer Electronics",
+   "about": "Sonos, Inc., together with its subsidiaries, designs, develops, manufactures, and sells audio products and services in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. The company offers wireless, portable, plug-in, and home theater speakers; headphones, soundbars, audio components, and accessories. It offers its products through physical stores, websites, online retailers, and custom installers. The company was formerly known as Rincon Audio, Inc. and changed its name to Sonos, Inc. in May 2004. Sonos, Inc. was incorporated in 2002 and is headquartered in Santa Barbara, Ca",
+   "cap": 2419865088,
+   "price": 20.57,
+   "vol": 0.4958636570381811,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$1.9M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 2% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+20%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "2.9%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "15% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+14.8%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 1871497,
+    "sold": 1135336,
+    "buyers": [
+     "Kennedy Joseph Jude"
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-11-13",
+    "avg_price": 18.71497,
+    "roles": {
+     "Kennedy Joseph Jude": "Director"
+    }
+   },
+   "short_float": 0.20889999
+  },
+  {
+   "ticker": "GOOD",
+   "name": "Gladstone Commercial Corporation",
+   "sector": "Real Estate",
+   "industry": "REIT - Diversified",
+   "about": "Gladstone Commercial Corporation is a real estate investment trust focused on acquiring, owning, and operating net leased industrial and office properties across the United States. Gladstone Commercial Corporation was established on February 14, 2003 and incorporated in Maryland and is based in McLean, Virginia.",
+   "cap": 428732608,
+   "price": 8.75,
+   "vol": 0.30168700906776724,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$289K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 24% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Cooper Arthur S, Gerson Gary"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+4%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "19.1%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "272% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-12.5%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 288837,
+    "sold": 100364,
+    "buyers": [
+     "Cooper Arthur S",
+     "Gerson Gary"
+    ],
+    "together": 2,
+    "boss": [
+     "Cooper Arthur S",
+     "Gerson Gary"
+    ],
+    "last": "2026-11-13",
+    "avg_price": 10.055948194826446,
+    "roles": {
+     "Cooper Arthur S": "Chief Executive Officer",
+     "Gerson Gary": "Chief Financial Officer",
+     "Beckhorn Jay": "Officer"
+    }
+   },
+   "short_float": 0.0867
+  },
+  {
+   "ticker": "APC",
+   "name": "ARKO Petroleum Corp.",
+   "sector": "Energy",
+   "industry": "Oil & Gas Refining & Marketing",
+   "about": "ARKO Petroleum Corp. operates as a fuel distributor in North America. The company operates through three segments: Wholesale, Fleet Fueling, and GPMP. The Wholesale segment supplies fuel to gas stations operated by third-party dealers, sub-wholesalers, and bulk and spot purchasers. The Fleet Fueling segment engages in the operation of proprietary and third-party cardlock locations that sell fuel to light industrial trucks and commercial vehicles, and municipal entities. The GPMP segment sells and supplies fuel to ARKO retail sites. The company was incorporated in 2025 and is based in Richmond,",
+   "cap": 796801280,
+   "price": 16.75,
+   "vol": 0.42672355809152224,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "4 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$435K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 29% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+27%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "1.8%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "321% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+12.0%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 434680,
+    "sold": 0,
+    "buyers": [
+     "Heyer Andrew R",
+     "Friedman Avram Z",
+     "Maurer Carlos A",
+     "Bricks Maury"
+    ],
+    "together": 4,
+    "boss": [],
+    "last": "2026-12-04",
+    "avg_price": 13.58375,
+    "roles": {
+     "Maurer Carlos A": "Director",
+     "Bricks Maury": "General Counsel",
+     "Friedman Avram Z": "Director",
+     "Heyer Andrew R": "Director"
+    }
+   },
+   "short_float": 0.082399994
+  },
+  {
+   "ticker": "LPG",
+   "name": "Dorian LPG Ltd.",
+   "sector": "Energy",
+   "industry": "Oil & Gas Midstream",
+   "about": "Dorian LPG Ltd., together with its subsidiaries, engages in the transportation of liquefied petroleum gas through its LPG tankers worldwide. It owns and operates twenty-eight very large gas carriers. Dorian LPG Ltd. was incorporated in 2013 and is headquartered in Stamford, Connecticut.",
+   "cap": 2121096832,
+   "price": 49.37,
+   "vol": 0.4535261344706139,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$961K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 18% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Hadjipateras John C"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+83%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "1.6%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "43% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+1.6%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 961460,
+    "sold": 0,
+    "buyers": [
+     "Hadjipateras John C"
+    ],
+    "together": 1,
+    "boss": [
+     "Hadjipateras John C"
+    ],
+    "last": "2026-11-13",
+    "avg_price": 48.073,
+    "roles": {
+     "Hadjipateras John C": "Chief Executive Officer"
+    }
+   },
+   "short_float": 0.0592
+  },
+  {
+   "ticker": "TTMI",
+   "name": "TTM Technologies, Inc.",
+   "sector": "Technology",
+   "industry": "Electronic Components",
+   "about": "TTM Technologies, Inc. manufactures and sells mission systems, radio frequency (RF) components, RF microwave/microelectronic assemblies, and printed circuit boards (PCBs) and substrates in the United States, Taiwan, and internationally. It operates in three segments, A&D, Commercial, and RF&S Components. The company offers various engineered systems and RF and microwave assemblies; PCBs and IC substrates, custom assemblies and integrated systems, passive and advanced ceramic RF components, hi-reliability multi-chip modules, and beamforming and switching networks; and design-for-manufacturabili",
+   "cap": 7330974720,
+   "price": 69.57,
+   "vol": 1.2796687900783363,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "3 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$2.6M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 45% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+60%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "0.4%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "88% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-7.3%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 2575939,
+    "sold": 307856,
+    "buyers": [
+     "Ali Wajid",
+     "Franklin Philip G",
+     "Roks Edwin Ph.D."
+    ],
+    "together": 3,
+    "boss": [],
+    "last": "2026-11-20",
+    "avg_price": 73.59825714285714,
+    "roles": {
+     "Franklin Philip G": "Director",
+     "Ali Wajid": "Director",
+     "Roks Edwin Ph.D.": "Officer and Director"
+    }
+   },
+   "short_float": 0.0698
+  },
+  {
+   "ticker": "TBBK",
+   "name": "The Bancorp, Inc.",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "The Bancorp, Inc. operates as the financial holding company for The Bancorp Bank, National Association that provides banking products and services in the United States. It offers a range of deposit products and services, including checking, savings, money market, and commercial accounts. The company also provides securities-backed lines of credit and insurance policy cash value-backed lines of credit; investor advisor financing; financing to investment advisors; Small Business Administration loan; lease financing for commercial and government vehicle fleets; commercial real estate bridge loans",
+   "cap": 1787284608,
+   "price": 44.76,
+   "vol": 0.31241981671365854,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "4 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$599K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 32% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Canuso Dominic C."
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "3 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+4%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-5.5%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 599172,
+    "sold": 217229,
+    "buyers": [
+     "Tryniski Mark E",
+     "Mcentee James J Iii",
+     "Canuso Dominic C.",
+     "Cohn Matthew"
+    ],
+    "together": 4,
+    "boss": [
+     "Canuso Dominic C."
+    ],
+    "last": "2026-11-20",
+    "avg_price": 45.913563218390806,
+    "roles": {
+     "Mcentee James J Iii": "Director",
+     "Canuso Dominic C.": "Chief Financial Officer",
+     "Tryniski Mark E": "Director",
+     "Cohn Matthew": "Director"
+    }
+   },
+   "short_float": 0.1599
+  },
+  {
+   "ticker": "INOD",
+   "name": "Innodata Inc.",
+   "sector": "Technology",
+   "industry": "Information Technology Services",
+   "about": "Innodata Inc. operates as a data engineering company in the United States, the United Kingdom, the Netherlands, Canada, Germany, Belgium, and internationally. The company operates through three segments: Digital Data Solutions (DDS), Synodex, and Agility. The DDS segment engages in the provision of artificial intelligence (AI) training and post-training data, model evaluation, alignment, safety, AI model deployment and integration, and AI-enabled platforms. The Synodex segment offers an industry platform that transforms medical records into structured digital data for insurance and healthcare ",
+   "cap": 1108776960,
+   "price": 32.22,
+   "vol": 0.972483629818337,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$321K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 55% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+53%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "6.1%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "2% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-17.5%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 320900,
+    "sold": 0,
+    "buyers": [
+     "Massey Stewart R"
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-11-19",
+    "avg_price": 32.09,
+    "roles": {
+     "Massey Stewart R": "Director"
+    }
+   },
+   "short_float": 0.1495
+  },
+  {
+   "ticker": "SANM",
+   "name": "Sanmina Corporation",
+   "sector": "Technology",
+   "industry": "Electronic Components",
+   "about": "Sanmina Corporation provides integrated manufacturing solutions, components, products and repair, logistics, and after-market services in the Americas, the Asia Pacific, Europe, the Middle East, and Africa. The company operates through two businesses: Integrated Manufacturing Solutions; and Components, Products and Services. The company offers product design and engineering, including concept development, detailed design, prototyping, validation, preproduction, manufacturing design release, and product industrialization; assembly and test services; direct order fulfillment and logistics servic",
+   "cap": 9340427264,
+   "price": 176.96,
+   "vol": 0.7985679553310302,
+   "score": 4,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$202K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 37% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+84%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "-3.1%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "84% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+9.3%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 201796,
+    "sold": 0,
+    "buyers": [
+     "Loparco Michael J",
+     "Trivedi Shanker S"
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-11-24",
+    "avg_price": 143.524893314367,
+    "roles": {
+     "Loparco Michael J": "Director",
+     "Trivedi Shanker S": "Director"
+    }
+   },
+   "short_float": 0.0588
+  },
+  {
+   "ticker": "RBCAA",
+   "name": "Republic Bancorp, Inc.",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Republic Bancorp, Inc. operates as a bank holding company for Republic Bank & Trust Company that provides various banking products and services in the United States. It operates in five segments: Traditional Banking, Warehouse Lending, Tax Refund Solutions, Republic Payment Solutions, and Republic Credit Solutions. The company offers retail mortgage, commercial and industrial, CRE and multi-family, construction and land development, consumer, and aircraft loans; service charges on consumer and commercial deposit accounts, mortgage banking income, debit and credit card interchange fee income, t",
+   "cap": 1479394048,
+   "price": 75.37,
+   "vol": 0.17907774775139737,
+   "score": 3,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$46.3M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 20% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Trager Steven E"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "1 analyst"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+2%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-8.9%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 46345351,
+    "sold": 75770,
+    "buyers": [
+     "Trager Steven E"
+    ],
+    "together": 1,
+    "boss": [
+     "Trager Steven E"
+    ],
+    "last": "2026-12-14",
+    "avg_price": 77.78010106553484,
+    "roles": {
+     "Trager Steven E": "Chief Executive Officer"
+    }
+   },
+   "short_float": 0.0774
+  },
+  {
+   "ticker": "FISI",
+   "name": "Financial Institutions, Inc.",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Financial Institutions, Inc., through its subsidiaries, provides banking and financial services to consumer, commercial, and municipal customers in New York. The company provides checking and savings account programs, including money market accounts, certificates of deposit, sweep investments, and individual retirement and other qualified plan accounts, as well as NOW accounts. It also offers commercial loan products including term loans and lines of credit; short and medium-term commercial loans for working capital, business expansion, and purchase of equipment; commercial business loans; com",
+   "cap": 677604352,
+   "price": 34.57,
+   "vol": 0.19410478263752193,
+   "score": 3,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "5 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$273K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 11% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Birmingham Martin Kearney"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "3 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "-0%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-9.6%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 273354,
+    "sold": 0,
+    "buyers": [
+     "Dorn Andrew W Jr",
+     "Schrader Robert L.",
+     "Holliday Susan R",
+     "Panzarella Angela J.",
+     "Birmingham Martin Kearney"
+    ],
+    "together": 5,
+    "boss": [
+     "Birmingham Martin Kearney"
+    ],
+    "last": "2026-12-17",
+    "avg_price": 36.56909698996655,
+    "roles": {
+     "Dorn Andrew W Jr": "Director",
+     "Bovenzi David": "Director",
+     "Birmingham Martin Kearney": "Chief Executive Officer",
+     "Schrader Robert L.": "Director",
+     "Panzarella Angela J.": "Director",
+     "Holliday Susan R": "Director"
+    }
+   },
+   "short_float": 0.037100002
+  },
+  {
+   "ticker": "HHH",
+   "name": "Howard Hughes Holdings Inc.",
+   "sector": "Real Estate",
+   "industry": "Real Estate - Development",
+   "about": "Howard Hughes Holdings Inc., together with its subsidiaries, develops master planned communities (MPCs) in the United States. It operates through three segments: Operating Assets, MPC, and Strategic Developments. The Operating Assets segment acquires or develops retail, office, and multifamily properties, as well as invests in other real estate properties. The MPC segment plans, develops, and sells land in large scale and long term community development projects to homebuilders and developers. The Strategic Developments segment develops residential condominium and commercial property projects,",
+   "cap": 4392112640,
+   "price": 73.55,
+   "vol": 0.4454071985484766,
+   "score": 3,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$1.7M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 14% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+63%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "-19.1%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "140% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-2.8%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 1667428,
+    "sold": 0,
+    "buyers": [
+     "Grandisson Marc",
+     "Davis Andrew D."
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-09-23",
+    "avg_price": 64.13184615384615,
+    "roles": {
+     "Grandisson Marc": "Officer and Director",
+     "Davis Andrew D.": "Officer"
+    }
+   },
+   "short_float": 0.1383
+  },
+  {
+   "ticker": "CACC",
+   "name": "Credit Acceptance Corporation",
+   "sector": "Financial Services",
+   "industry": "Credit Services",
+   "about": "Credit Acceptance Corporation engages in the provision of financing programs, and related products and services in the United States. It advances money to automobile dealers in exchange for the right to service the underlying consumer loans; and buys the consumer loans from the dealers and keeps the amount collected from the consumers. The company is also involved in the business of reinsuring coverage under vehicle service contracts sold to consumers by dealers on vehicles financed by the company. It serves independent and franchised automobile dealers. The company was founded in 1972 and is ",
+   "cap": 4592677376,
+   "price": 453.04,
+   "vol": 0.5479131622484643,
+   "score": 3,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$1.7M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 20% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "2 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "-76%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "484% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-8.9%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 1708100,
+    "sold": 0,
+    "buyers": [
+     "Tryforos Thomas N",
+     "Quinn Sean Edward"
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-11-12",
+    "avg_price": 488.0285714285714,
+    "roles": {
+     "Quinn Sean Edward": "Director",
+     "Tryforos Thomas N": "Director"
+    }
+   },
+   "short_float": 0.272
+  },
+  {
+   "ticker": "ECVT",
+   "name": "Ecovyst Inc.",
+   "sector": "Basic Materials",
+   "industry": "Specialty Chemicals",
+   "about": "Ecovyst Inc. offers virgin and regenerated sulfuric acid products and services in the United States and internationally. It offers end-to-end logistics for production of alkylate for refineries mining, water treatment, and industrial applications. The company was formerly known as PQ Group Holdings Inc. and changed its name to Ecovyst Inc. in August 2021. Ecovyst Inc. was founded in 1831 and is headquartered in Wayne, Pennsylvania.",
+   "cap": 1062258368,
+   "price": 9.78,
+   "vol": 0.3629094139171106,
+   "score": 3,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$301K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 15% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "6 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+51%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     true,
+     "9.3%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "90% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-1.9%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 300805,
+    "sold": 0,
+    "buyers": [
+     "Fogarty Kevin Michael",
+     "Catalano Anna Cheng"
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-11-20",
+    "avg_price": 9.346414367387522,
+    "roles": {
+     "Catalano Anna Cheng": "Director",
+     "Fogarty Kevin Michael": "Director"
+    }
+   },
+   "short_float": 0.0618
+  },
+  {
+   "ticker": "BFC",
+   "name": "Bank First Corporation",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Bank First Corporation operates as a holding company for Bank First, N.A. that provides consumer and commercial financial services to businesses, professionals, and consumers, in Wisconsin. It offers checking, savings, money market, cash management, retirement, and health savings accounts; other time deposits; certificates of deposit; and residential mortgage products. The company also provides loan products include real estate loans, including commercial real estate, residential mortgage, and home equity loans; commercial and industrial loans for working capital, accounts receivable, inventor",
+   "cap": 1464424576,
+   "price": 117.67,
+   "vol": 0.22368462909228137,
+   "score": 3,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$109K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 10% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     true,
+     "Lemahieu Kevin M"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "2 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+48%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-16.6%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 109245,
+    "sold": 0,
+    "buyers": [
+     "Sprang Todd A.",
+     "Lemahieu Kevin M"
+    ],
+    "together": 1,
+    "boss": [
+     "Lemahieu Kevin M"
+    ],
+    "last": "2026-12-10",
+    "avg_price": 139.34311224489795,
+    "roles": {
+     "Lemahieu Kevin M": "Chief Financial Officer",
+     "Sprang Todd A.": "Director"
+    }
+   },
+   "short_float": 0.0637
+  },
+  {
+   "ticker": "TRTX",
+   "name": "TPG RE Finance Trust, Inc.",
+   "sector": "Real Estate",
+   "industry": "REIT - Mortgage",
+   "about": "TPG RE Finance Trust, Inc., a commercial real estate finance company, originates and acquires a portfolio of commercial real estate-related assets in the United States. It engages in directly originating and selectively acquiring first mortgage loans secured by commercial real estate properties; and invests in other commercial real estate-related debt instruments, including subordinate mortgage interests, mezzanine loans, secured real estate securities, note financing, preferred equity, and miscellaneous debt instruments. The company qualifies as a real estate investment trust for federal inco",
+   "cap": 515623296,
+   "price": 6.8,
+   "vol": 0.37683589533762796,
+   "score": 2,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "3 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$588K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 17% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "6 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "-32%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "408% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+5.6%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 587523,
+    "sold": 0,
+    "buyers": [
+     "Silverstein Wendy A",
+     "Schuster Todd",
+     "Smith Michael Bradley"
+    ],
+    "together": 3,
+    "boss": [],
+    "last": "2026-11-20",
+    "avg_price": 6.5155813334516255,
+    "roles": {
+     "Smith Michael Bradley": "Director",
+     "Schuster Todd": "Director",
+     "Silverstein Wendy A": "Director",
+     "Gillmore Michael": "Director"
+    }
+   },
+   "short_float": 0.123900004
+  },
+  {
+   "ticker": "NTB",
+   "name": "The Bank of N.T. Butterfield & Son Limited",
+   "sector": "Financial Services",
+   "industry": "Banks - Diversified",
+   "about": "The Bank of N.T. Butterfield & Son Limited provides a range of community, commercial, and private banking services to individuals and small to medium-sized businesses. The company offers retail and corporate checking, savings, and term deposits. It also provides lending products and services, including residential mortgage lending, automobile lending, credit cards, consumer financing, overdraft facilities to retail customers, commercial real estate lending, and commercial and industrial loans. In addition, the company offers cash and liquidity management, foreign exchange, custody administrati",
+   "cap": 2010947328,
+   "price": 50.84,
+   "vol": 0.1773550434327547,
+   "score": 2,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$1.1M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 12% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "3 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+6%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-7.5%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 1076822,
+    "sold": 0,
+    "buyers": [
+     "Lynch Mark T."
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-12-15",
+    "avg_price": 53.35556436428501,
+    "roles": {
+     "Lynch Mark T.": "Director"
+    }
+   },
+   "short_float": 0.020499999
+  },
+  {
+   "ticker": "GPRE",
+   "name": "Green Plains Inc.",
+   "sector": "Basic Materials",
+   "industry": "Chemicals",
+   "about": "Green Plains Inc. produces low-carbon fuels in the United States and internationally. It operates in two segments, Ethanol Production, and Agribusiness and Energy Services. The company produces, stores, and transports ethanol, distiller grains, and ultra-high protein and renewable corn oil. It is also involved in the grain procurement and commodity marketing businesses; and marketing ethanol for a third-party producer, as well as buys and sells ethanol, distiller grains, renewable corn oil, grain, natural gas, and other commodities in various markets. In addition, the company provides grain dr",
+   "cap": 893336512,
+   "price": 12.65,
+   "vol": 0.45519066234943967,
+   "score": 2,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "5 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$453K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 26% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "6 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "-2%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "-7.1%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "57% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-2.2%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 452612,
+    "sold": 0,
+    "buyers": [
+     "Grassi Carl J",
+     "Sweeney Patrick Francis",
+     "Havasi Imre",
+     "Anderson James D",
+     "Osowski Chris"
+    ],
+    "together": 5,
+    "boss": [],
+    "last": "2026-12-02",
+    "avg_price": 11.736949926094962,
+    "roles": {
+     "Grassi Carl J": "Director",
+     "Reis Ann": "Chief Financial Officer",
+     "Osowski Chris": "Officer and Director",
+     "Havasi Imre": "Officer",
+     "Sweeney Patrick Francis": "Director",
+     "Anderson James D": "Director"
+    }
+   },
+   "short_float": 0.2171
+  },
+  {
+   "ticker": "COFS",
+   "name": "ChoiceOne Financial Services, Inc.",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "ChoiceOne Financial Services, Inc. operates as the bank holding company for ChoiceOne Bank that provides various banking services in the Michigan. The company offers time, savings, and demand deposits, safe deposits, and automated transaction machine services. It also provides commercial lending products, such as business, industry, agricultural, construction, inventory, commercial, consumer, and real estate loans; credit and other financial services; mortgage banking; and consumer loans comprising direct and indirect loans to consumers and purchasers of residential and real properties. In add",
+   "cap": 457867456,
+   "price": 30.68,
+   "vol": 0.2025155386013719,
+   "score": 2,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$198K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 15% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     true,
+     "3 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "-1%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-9.6%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 197669,
+    "sold": 0,
+    "buyers": [
+     "Burrough Eric E",
+     "Mcconnell Gregory A"
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-12-14",
+    "avg_price": 32.14130081300813,
+    "roles": {
+     "Burrough Eric E": "Director",
+     "Burke Michael J Jr.": "President",
+     "Mcconnell Gregory A": "Director"
+    }
+   },
+   "short_float": 0.0229
+  },
+  {
+   "ticker": "LINC",
+   "name": "Lincoln Educational Services Corporation",
+   "sector": "Consumer Defensive",
+   "industry": "Education & Training Services",
+   "about": "Lincoln Educational Services Corporation, together with its subsidiaries, provides various career-oriented postsecondary education services to high school graduates and working adults in the United States. It operates in two segments, Campus Operations and Transitional. The company offers associate's degree, and diploma and certificate programs in automotive technology; skilled trades programs, including electrical, heating and air conditioning repair, welding, computerized numerical control, and electrical and electronic systems technology; and health science and information technology progra",
+   "cap": 832025152,
+   "price": 27.03,
+   "vol": 0.703478728177303,
+   "score": 2,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$319K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 17% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+13%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "0.8%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "118% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     true,
+     "+19.2%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 318750,
+    "sold": 0,
+    "buyers": [
+     "Burke James J Jr."
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-11-25",
+    "avg_price": 21.25,
+    "roles": {
+     "Burke James J Jr.": "Director"
+    }
+   },
+   "short_float": 0.0959
+  },
+  {
+   "ticker": "FRME",
+   "name": "First Merchants Corporation",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "First Merchants Corporation operates as the financial holding company for First Merchants Bank that provides commercial and consumer banking services. The company offers a range of financial services, including checking, savings, and deposit products; debit and credit cards; mortgages, refinance, construction or renovation of residential properties, agricultural lending, treasury management services and depository products. It also provides personal and commercial wealth management services, brokerage, investment management, private banking, fiduciary estate, and financial planning services. T",
+   "cap": 2060192512,
+   "price": 32.87,
+   "vol": 0.19325927692070086,
+   "score": 2,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$350K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 13% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "6 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+21%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-13.9%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 349646,
+    "sold": 41416,
+    "buyers": [
+     "Stewart Michael J",
+     "Halderman Howard"
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-12-11",
+    "avg_price": 36.39870914012076,
+    "roles": {
+     "Halderman Howard": "Director",
+     "Stewart Michael J": "President"
+    }
+   },
+   "short_float": 0.0506
+  },
+  {
+   "ticker": "BHRB",
+   "name": "Burke & Herbert Financial Services Corp.",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Burke & Herbert Financial Services Corp. operates as the bank holding company for Burke & Herbert Bank & Trust Company that provides various community banking products and services in the United States. The company offers consumer and commercial deposit products, such as digital banking, demand, negotiable order of withdrawal, money market, and savings accounts; and certificates of deposit. It also provides loans comprising commercial real estate, single family residential, owner-occupied commercial real estate, commercial and industrial, residential mortgage, and consumer non-real estate and ",
+   "cap": 1277654144,
+   "price": 63.27,
+   "vol": 0.19983008411738756,
+   "score": 2,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "2 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$216K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 4% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+40%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-7.7%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 216309,
+    "sold": 0,
+    "buyers": [
+     "Poillon Diane",
+     "Mclaughlin Shawn Patrick"
+    ],
+    "together": 2,
+    "boss": [],
+    "last": "2026-12-10",
+    "avg_price": 69.35203590894517,
+    "roles": {
+     "Mclaughlin Shawn Patrick": "Director",
+     "Wilson David": "Director",
+     "Poillon Diane": "Director"
+    }
+   },
+   "short_float": 0.0434
+  },
+  {
+   "ticker": "BBT",
+   "name": "Beacon Financial Corporation",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Beacon Financial Corporation operates as the bank holding company for Beacon Bank & Trust that provides various banking services in the United States and internationally. The company accepts commercial, municipal, and retail deposits. It originates mortgage loans on commercial and residential real estate, as well as commercial loans and leases. It is also involved in investment in debt and equity securities; and offers cash management, trust, and investment advisory services. In addition, the company provides specialty equipment financing and SBA lending, and online and mobile banking services",
+   "cap": 2235862272,
+   "price": 26.84,
+   "vol": 0.24089041680617967,
+   "score": 2,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "5 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$374K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 6% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "6 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+77%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-8.0%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 373862,
+    "sold": 19621,
+    "buyers": [
+     "Hollister Thomas J",
+     "Callahan Mary Anne",
+     "Pustake Sumant S.",
+     "Rosengren Eric S",
+     "Polito Karyn",
+     "Hill Willard I Jr"
+    ],
+    "together": 5,
+    "boss": [],
+    "last": "2026-12-18",
+    "avg_price": 29.770823379519033,
+    "roles": {
+     "Rosengren Eric S": "Director",
+     "Hill Willard I Jr": "Director",
+     "Pustake Sumant S.": "Chief Operating Officer",
+     "Hughes William H. Iii": "Director",
+     "Callahan Mary Anne": "Director",
+     "Fitzgerald Margaret Boles": "Director",
+     "Polito Karyn": "Director",
+     "Hollister Thomas J": "Director"
+    }
+   },
+   "short_float": 0.0552
+  },
+  {
+   "ticker": "ESE",
+   "name": "ESCO Technologies Inc.",
+   "sector": "Technology",
+   "industry": "Scientific & Technical Instruments",
+   "about": "ESCO Technologies Inc. provides engineered components and systems for aviation, navy, defense, and industrial customers in the United States. The Aerospace & Defense segment designs and manufactures specialty filtration products, including hydraulic filter elements and fluid control devices used in commercial and defense aerospace applications; miniature electro-explosive devices for military aircraft ejection seats and missile arming devices; manufactures and sells mission-critical bushings, pins, sleeves, and precision-tolerance machined components for landing gear, rotor heads, engine mount",
+   "cap": 7004108800,
+   "price": 225.63,
+   "vol": 0.3804783478659859,
+   "score": 2,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$394K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     true,
+     "paid 21% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+9%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "2.5%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     true,
+     "5% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-2.7%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 394276,
+    "sold": 0,
+    "buyers": [
+     "Abson Jeremy"
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-12-07",
+    "avg_price": 218.19369120088544,
+    "roles": {
+     "Abson Jeremy": "Director"
+    }
+   },
+   "short_float": 0.0247
+  },
+  {
+   "ticker": "LKFN",
+   "name": "Lakeland Financial Corporation",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Lakeland Financial Corporation operates as the bank holding company for Lake City Bank that provides various banking products and services in the United States. The company accepts various deposit products, such as noninterest bearing, interest-bearing checking, savings, money market, NOW, and demand deposits. It also offers loan products, including commercial and industrial, commercial real estate and multi-family residential, construction, agri-business and agricultural, consumer 1-4 family mortgage, and other commercial and consumer loans. In addition, the company provides retail and mercha",
+   "cap": 1272109184,
+   "price": 51.5,
+   "vol": 0.22312670741850288,
+   "score": 1,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     true,
+     "$1.5M"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 14% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+7%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-11.9%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 1457674,
+    "sold": 1369577,
+    "buyers": [
+     "Welch M Scott",
+     "Bartels Robert E Jr"
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-12-16",
+    "avg_price": 54.152388736161676,
+    "roles": {
+     "Welch M Scott": "Director",
+     "Bartels Robert E Jr": "Director"
+    }
+   },
+   "short_float": 0.0868
+  },
+  {
+   "ticker": "HBCP",
+   "name": "Home Bancorp, Inc.",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Home Bancorp, Inc. operates as the bank holding company for Home Bank, National Association that provides various banking products and services for individuals and businesses in Louisiana, Mississippi, and Texas, the United States. The company offers deposit products, including interest-bearing and noninterest-bearing checking, money market, savings, NOW, and certificates of deposit accounts; custodial accounts; health savings and individual retirement accounts; and statement savings. It also provides various loan products comprising one-to four-family first mortgage loans, home equity loans a",
+   "cap": 434930720,
+   "price": 55.91,
+   "vol": 0.27478382210101976,
+   "score": 1,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     true,
+     "3 buying together"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$400K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 13% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "4 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     false,
+     "+3%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-7.1%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 399681,
+    "sold": 0,
+    "buyers": [
+     "Hill Darren M",
+     "Rader Chris P.",
+     "Guidry Darren E"
+    ],
+    "together": 3,
+    "boss": [],
+    "last": "2026-12-15",
+    "avg_price": 59.96714178544636,
+    "roles": {
+     "Guidry Darren E": "President",
+     "Rader Chris P.": "Director",
+     "Hill Darren M": "Officer"
+    }
+   },
+   "short_float": 0.0513
+  },
+  {
+   "ticker": "AVO",
+   "name": "Mission Produce, Inc.",
+   "sector": "Consumer Defensive",
+   "industry": "Food Distribution",
+   "about": "Mission Produce, Inc. engages in the sourcing, farming, packaging, marketing, and distribution of avocados, mangoes, and blueberries to food retailers, wholesalers, and foodservice customers worldwide. The company operates through Marketing and Distribution; Prepared Foods; International Farming; and Blueberries segments. It also provides ripening, bagging, custom packing, logistical management, and quality assurance services. In addition, the company offers merchandising and promotional support, insights on market trends, and training services. Further, it processes and packages guacamole and",
+   "cap": 977993536,
+   "price": 11.19,
+   "vol": 0.3233017580441033,
+   "score": 1,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$595K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 17% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+43%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     false,
+     "2.0%"
+    ],
+    [
+     "Low debt (under half of equity)",
+     false,
+     "57% of equity"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-1.9%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 594785,
+    "sold": 0,
+    "buyers": [
+     "Gonzalez Luis A"
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-10-12",
+    "avg_price": 11.433335896351544,
+    "roles": {
+     "Gonzalez Luis A": "Director"
+    }
+   },
+   "short_float": 0.1074
+  },
+  {
+   "ticker": "FSBC",
+   "name": "Five Star Bancorp",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "Five Star Bancorp operates as the bank holding company for Five Star Bank that provides banking products and services to small and medium-sized businesses, professionals, and individuals primarily in Northern California. The company offers deposit products, including checking, savings, money market, and term certificate accounts, as well as time deposits. It also provides debit cards, remote deposit capture, online banking, mobile banking, and direct deposit services. In addition, the company offers loan products, such as commercial real estate loans; commercial land and construction loans; re",
+   "cap": 905663616,
+   "price": 36.91,
+   "vol": 0.21480581923335837,
+   "score": 1,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$396K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 15% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "5 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+29%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-12.2%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 395900,
+    "sold": 254158,
+    "buyers": [
+     "Perry-Smith Robert Truxtun"
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-12-08",
+    "avg_price": 39.59,
+    "roles": {
+     "Perry-Smith Robert Truxtun": "Director"
+    }
+   },
+   "short_float": 0.059299998
+  },
+  {
+   "ticker": "CVBF",
+   "name": "CVB Financial Corp.",
+   "sector": "Financial Services",
+   "industry": "Banks - Regional",
+   "about": "CVB Financial Corp. operates as bank holding company for Citizens Business Bank, National Association, a chartered bank that provides banking and financial services to small to mid-sized businesses and individuals. The company offers checking, savings, money market, and certificates of time deposit products for business and personal accounts, municipalities and districts, and specialized deposit products for title and escrow; and serves as a federal tax depository for business customers. It also provides commercial lending products comprising lines of credit and other working capital financing",
+   "cap": 3403285760,
+   "price": 19.5,
+   "vol": 0.1983185456709208,
+   "score": 1,
+   "checks": [
+    [
+     "Several insiders within 30 days",
+     false,
+     "1 buyer"
+    ],
+    [
+     "Seven-figure buying",
+     false,
+     "$500K"
+    ],
+    [
+     "Bought after a 20%+ drop",
+     false,
+     "paid 12% below the 90-day high"
+    ],
+    [
+     "CEO or CFO is buying",
+     false,
+     "no"
+    ],
+    [
+     "Barely covered (3 analysts or fewer)",
+     false,
+     "6 analysts"
+    ],
+    [
+     "Sales growing 10%+",
+     true,
+     "+54%"
+    ],
+    [
+     "Free cash flow yield 5%+",
+     null,
+     "no data"
+    ],
+    [
+     "Low debt (under half of equity)",
+     null,
+     "no data"
+    ],
+    [
+     "Above its 50-day average",
+     false,
+     "-9.6%"
+    ]
+   ],
+   "insiders": {
+    "ok": true,
+    "bought": 499804,
+    "sold": 0,
+    "buyers": [
+     "Borba George A"
+    ],
+    "together": 1,
+    "boss": [],
+    "last": "2026-12-04",
+    "avg_price": 20.63259577278732,
+    "roles": {
+     "Borba George A": "Director"
+    }
+   },
+   "short_float": 0.0797
+  }
+ ],
+ "scoreboard": {
+  "gems": {
+   "listed": 10,
+   "21": {
+    "n": 0
+   },
+   "63": {
+    "n": 0
+   },
+   "126": {
+    "n": 0
+   }
+  },
+  "others": {
+   "listed": 33,
+   "21": {
+    "n": 0
+   },
+   "63": {
+    "n": 0
+   },
+   "126": {
+    "n": 0
+   }
+  }
+ }
+}

@@ -623,7 +623,7 @@ In your ACRS2 test, insider buying did not beat the market reliably, so this nev
     held = ', '.join(rep['clear_open']) or 'nothing yet'
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ACRS Pick Cards</title><style>{CSS}</style></head><body>
-<p><a href="ACRS_Flow_Report.html">← Flow report</a> · <a href="ACRS_Simulation.html">Simulation</a></p>
+<p><a href="ACRS_Flow_Report.html">← Flow report</a> · <a href="ACRS_Simulation.html">Simulation</a> · <a href="ACRS_Hidden_Gems.html">Hidden gems</a></p>
 <h1>ACRS Pick Cards</h1><p class="nav"><a href="#insiders">Insider buying</a> · <a href="#books">Paper books</a> · <a href="#rules">How labels work</a></p><p class="dim">Prices to {rep['asof']} · board of {rep['board_asof']} · labels are advice on test, not a buy rule</p>
 <div class="f" role="group" aria-label="Filter by label"><button aria-pressed="true" data-f="">All {len(rep['cards'])}</button>{''.join(f'<button aria-pressed="false" data-f="{v}">{v} {n[v]}</button>' for v in n)}</div>
 <div class="grid">{''.join(card(c) for c in rep['cards'])}</div>
