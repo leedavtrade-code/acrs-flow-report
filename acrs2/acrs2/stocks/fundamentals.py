@@ -307,7 +307,7 @@ def metrics(facts, price, asof, sector=""):
         "rev": rev, "rev_g1": _div(rev - rev1, rev1) if rev and rev1 else None,
         "rev_g3": _cagr(rev, rev3, 3),
         "gross_margin": None if fin else _div(gp, rev), "op_margin": None if fin else _div(opi, rev),
-        "net_margin": _div(ni, rev), "roe": roe,
+        "net_margin": _div(ni, rev), "roe": roe, "roa": roa,
         "debt_equity": _div(debt, eq) if eq and eq > 0 else None,
         "int_cover": None if fin else (_div(opi, intexp) if intexp and intexp > 0 else None),
         "accruals": _div((ni or 0) - (ocf or 0), assets) if ocf is not None and ni is not None and assets else None,

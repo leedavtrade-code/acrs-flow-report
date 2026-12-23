@@ -20,8 +20,16 @@ label.tg{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:cente
 #tbl th:first-child{z-index:3}
 #tbl tbody tr{cursor:pointer}#tbl tbody tr:hover td{background:var(--soft)}
 .pill{display:inline-block;width:38px;height:7px;border-radius:4px;background:var(--line);position:relative;vertical-align:middle}
-.pill i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc)}
+.pill i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.pill.pq1 i{background:var(--neg)}.pill.pq2 i{background:color-mix(in srgb,var(--neg) 50%,var(--mute))}
+.pill.pq3 i{background:var(--mute)}.pill.pq4 i{background:color-mix(in srgb,var(--pos) 50%,var(--mute))}
+.pill.pq5 i{background:var(--pos)}
 .cs{display:inline-block;min-width:34px;padding:1px 6px;border-radius:6px;font-weight:700;text-align:center}
+.cs.sc1{background:color-mix(in srgb,var(--neg) 30%,transparent);color:var(--neg)}
+.cs.sc2{background:color-mix(in srgb,var(--neg) 15%,transparent);color:color-mix(in srgb,var(--neg) 70%,var(--ink))}
+.cs.sc3{background:var(--soft);color:var(--mute)}
+.cs.sc4{background:color-mix(in srgb,var(--pos) 15%,transparent);color:color-mix(in srgb,var(--pos) 70%,var(--ink))}
+.cs.sc5{background:color-mix(in srgb,var(--pos) 30%,transparent);color:var(--pos)}
 .fl{display:inline-block;font-size:11px;padding:0 6px;border-radius:99px;margin:1px 2px 1px 0;white-space:nowrap}
 .fl.good{background:var(--chip-buy);color:var(--pos)}.fl.bad{background:var(--chip-sell);color:var(--neg)}
 .fl.warn{background:var(--warn);color:var(--ink);border:1px solid var(--warnline)}
@@ -33,6 +41,9 @@ label.tg{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:cente
 #card h2{font-size:22px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
 .m{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.m.mq1{border-color:color-mix(in srgb,var(--neg) 40%,var(--line))}.m.mq5{border-color:color-mix(in srgb,var(--pos) 40%,var(--line))}
+.m.mq1 b{color:var(--neg)}.m.mq2 b{color:color-mix(in srgb,var(--neg) 50%,var(--ink))}
+.m.mq4 b{color:color-mix(in srgb,var(--pos) 50%,var(--ink))}.m.mq5 b{color:var(--pos)}
 .m span{color:var(--mute);font-size:12px;display:block}.m b{font-size:18px;font-variant-numeric:tabular-nums}
 .m small{display:block;color:var(--mute);font-size:11.5px}
 .x{float:right;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;line-height:1}
@@ -61,21 +72,23 @@ const COLS = [
   ['ticker','Ticker',r=>`<b>${r.ticker}</b>`,'s'],
   ['name','Company',r=>`<span title="${r.industry}">${r.name.length>24?r.name.slice(0,23)+'…':r.name}</span>`,'s'],
   ['sector','Sector',r=>`<span class="sub">${r.sector}</span>`,'s'],
-  ['composite','Score',r=>r.composite==null?'–':`<span class="cs" style="background:color-mix(in srgb,var(--acc) ${Math.round(r.composite*60)}%,transparent);color:${r.composite>.66?'#fff':'inherit'}">${Math.round(r.composite*100)}</span>`],
+  ['composite','Score',r=>r.composite==null?'–':`<span class="cs sc${scq(r.composite)}">${Math.round(r.composite*100)}</span>`],
   ['value','Value',r=>pill(r.value)],['quality','Quality',r=>pill(r.quality)],
   ['growth','Growth',r=>pill(r.growth)],['momentum','Mom.',r=>pill(r.momentum)],
   ['price','Price',r=>fmt.usd(r.price)],['mcap','Mkt cap',r=>fmt.cap(r.mcap)],
   ['pe','P/E',r=>fmt.x(r.pe)],['peg','PEG',r=>fmt.x(r.peg,2)],['pegy','PEGY',r=>`<span class="${r.pegy!=null&&r.pegy<1?'p':''}">${fmt.x(r.pegy,2)}</span>`],
   ['div_yield','Yield',r=>fmt.pct(r.div_yield)],['eps_g3','EPS 3y',r=>`<span class="${cls(r.eps_g3)}">${fmt.spct(r.eps_g3,0)}</span>`],
   ['rev_g1','Rev 1y',r=>`<span class="${cls(r.rev_g1)}">${fmt.spct(r.rev_g1,0)}</span>`],
-  ['roe','ROE',r=>fmt.pct(r.roe,0)],['fcf_yield','FCF yld',r=>fmt.pct(r.fcf_yield)],
+  ['roe','ROE',r=>`<span class="${r.roe!=null&&r.roe>.15?'p':r.roe!=null&&r.roe<0?'n':''}">${fmt.pct(r.roe,0)}</span>`],['roa','ROA',r=>`<span class="${r.roa!=null&&r.roa>.1?'p':r.roa!=null&&r.roa<0?'n':''}">${fmt.pct(r.roa,1)}</span>`],['fcf_yield','FCF yld',r=>fmt.pct(r.fcf_yield)],
   ['fscore','F',r=>fmt.int(r.fscore)],
   ['crash_p30','Crash risk',r=>r.crash_p30==null?'–':`<span class="crash q${r.vol_q}" title="Chance of a 30%+ drop within 12 months, from stocks this volatile 2013-2025">${Math.round(r.crash_p30*100)}%</span>`],
   ['r12_1','12-1m',r=>`<span class="${cls(r.r12_1)}">${fmt.spct(r.r12_1,0)}</span>`],
   ['rs6_sector','vs sector 6m',r=>`<span class="${cls(r.rs6_sector)}">${fmt.spct(r.rs6_sector,0)}</span>`],
   ['flags','Flags',r=>r.flags.map(([k,t])=>`<span class="fl ${k}">${t}</span>`).join(''),'n'],
 ];
-function pill(v){return v==null?'–':`<span class="pill" title="${Math.round(v*100)}th pct in sector"><i style="width:${Math.round(v*100)}%"></i></span>`}
+function pq(v){return v==null?3:v<.2?1:v<.4?2:v<.6?3:v<.8?4:5}
+function pill(v){return v==null?'–':`<span class="pill pq${pq(v)}" title="${Math.round(v*100)}th pct in sector"><i style="width:${Math.round(v*100)}%"></i></span>`}
+function scq(v){return v==null?3:v<.2?1:v<.35?2:v<.5?3:v<.65?4:5}
 
 const PRESETS = {
   all:{label:'All',note:'Every S&P 500 stock with SEC data, ranked by the composite score.',f:r=>true},
@@ -106,7 +119,7 @@ function draw(){
   $('#pnote').textContent = PRESETS[state.preset].note;
   const head = '<tr>'+COLS.map(([k,l,,t])=>`<th data-k="${k}" class="${t==='s'||t==='n'?'l':''} ${state.key===k?'s'+(state.asc?' asc':''):''}">${l}</th>`).join('')+'</tr>';
   const body = R.map(r=>`<tr data-t="${r.ticker}">`+COLS.map(([k,,f,t])=>`<td class="${t==='s'||t==='n'?'l':''}">${f(r)}</td>`).join('')+'</tr>').join('');
-  $('#tbl').innerHTML = `<table><thead>${head}</thead><tbody>${body||'<tr><td colspan=22 class="l sub">No stocks match.</td></tr>'}</tbody></table>`;
+  $('#tbl').innerHTML = `<table><thead>${head}</thead><tbody>${body||'<tr><td colspan=23 class="l sub">No stocks match.</td></tr>'}</tbody></table>`;
   document.querySelectorAll('#tbl th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(k==='flags')return;
     if(state.key===k)state.asc=!state.asc; else {state.key=k; state.asc=['pe','peg','pegy','ticker','name','sector'].includes(k);} draw();});
   document.querySelectorAll('#tbl tbody tr[data-t]').forEach(tr=>tr.onclick=()=>open(tr.dataset.t));
@@ -118,7 +131,7 @@ function spark(pts, label){
   const zero = lo<0&&hi>0?`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`:'';
   return `<div><div class="sub">${label}</div><svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${zero}<polyline fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/></svg></div>`;
 }
-function M(l,v,s=''){return `<div class="m"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`}
+function M(l,v,s='',q=''){return `<div class="m${q?' mq'+q:''}">`+`<span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`}
 function open(t){
   const r = S.find(x=>x.ticker===t); if(!r) return;
   const big = v=>v==null?'–':Math.round(v*100);
@@ -127,7 +140,7 @@ function open(t){
   $('#card').innerHTML = `<button class="x" aria-label="Close" onclick="document.getElementById('dlg').classList.remove('open')">×</button>
   <h2>${r.ticker} · ${r.name}</h2><div class="sub">${r.sector} · ${r.industry} · sector ETF ${r.sector_etf} · latest quarter ${r.eps_period_end||'–'}${r.stale_days!=null?` (${r.stale_days} days ago)`:''}</div>
   <div style="margin:8px 0">${r.flags.map(([k,t])=>`<span class="fl ${k}">${t}</span>`).join('')}</div>
-  <div class="grid3">${M('Composite score',big(r.composite),`rank ${r.rank?Math.round(r.rank):'–'} of ${S.length}`)}${M('Value',big(r.value),'percentile in sector')}${M('Quality',big(r.quality),'percentile in sector')}${M('Growth',big(r.growth),'percentile in sector')}${M('Momentum',big(r.momentum),'percentile in sector')}</div>
+  <div class="grid3">${M('Composite score',big(r.composite),`rank ${r.rank?Math.round(r.rank):'–'} of ${S.length}`,scq(r.composite))}${M('Value',big(r.value),'percentile in sector',pq(r.value))}${M('Quality',big(r.quality),'percentile in sector',pq(r.quality))}${M('Growth',big(r.growth),'percentile in sector',pq(r.growth))}${M('Momentum',big(r.momentum),'percentile in sector',pq(r.momentum))}</div>
   <h3 class="sub">Valuation</h3><div class="grid3">
    ${M('Price',fmt.usd(r.price),'Mkt cap '+fmt.cap(r.mcap))}${M('P/E (TTM)',fmt.x(r.pe),'EPS '+fmt.usd(r.eps))}
    ${M('PEG',fmt.x(r.peg,2),'P/E ÷ 3y EPS growth %')}${M('PEGY',fmt.x(r.pegy,2),'P/E ÷ (growth % + yield %)')}
@@ -136,7 +149,7 @@ function open(t){
   <h3 class="sub">Growth & quality</h3><div class="grid3">
    ${M('EPS growth 3y',fmt.spct(r.eps_g3),'compound annual')}${M('EPS growth 1y',fmt.spct(r.eps_g1))}
    ${M('Revenue growth 1y',fmt.spct(r.rev_g1))}${M('Revenue growth 3y',fmt.spct(r.rev_g3),'compound annual')}
-   ${M('ROE',fmt.pct(r.roe))}${M('Gross margin',fmt.pct(r.gross_margin))}${M('Operating margin',fmt.pct(r.op_margin))}${M('Net margin',fmt.pct(r.net_margin))}
+   ${M('ROE',fmt.pct(r.roe))}${M('ROA',fmt.pct(r.roa))}${M('Gross margin',fmt.pct(r.gross_margin))}${M('Operating margin',fmt.pct(r.op_margin))}${M('Net margin',fmt.pct(r.net_margin))}
    ${M('Debt / equity',fmt.x(r.debt_equity,2))}${M('Interest cover',fmt.x(r.int_cover),'EBIT ÷ interest')}
    ${M('Accruals',fmt.pct(r.accruals),'(NI − OCF) ÷ assets, lower is better')}${M('Share count 1y',fmt.spct(r.dilution),'+ means dilution')}</div>
   <h3 class="sub">Crash risk (verified: held in 13 of 13 years and in rising and falling markets)</h3>
@@ -249,6 +262,7 @@ def render(B, rotation):
 <dt>EV/EBIT</dt><dd>(Market cap + debt − cash) ÷ operating income. It is capital-structure neutral, so it compares a leveraged company fairly with a cash-rich one. Not shown for financials.</dd>
 <dt>FCF yield</dt><dd>(Operating cash flow − capex) ÷ market cap. Cash the business actually generates per dollar of price.</dd>
 <dt>Shareholder yield</dt><dd>(Dividends + buybacks) ÷ market cap.</dd>
+<dt>ROA</dt><dd>Net income ÷ total assets. How efficiently the company uses all its capital, debt and equity alike. Useful for comparing within capital-intensive sectors.</dd>
 <dt>F-score</dt><dd>Piotroski's 9 pass/fail tests: profitability, cash flow, leverage, liquidity, dilution, margin and asset turnover trends. 8–9 is strong, 0–3 is weak.</dd>
 <dt>Accruals</dt><dd>(Net income − operating cash flow) ÷ assets. High values mean profits not backed by cash, a classic warning sign.</dd>
 <dt>12-1 month</dt><dd>12-month price return, skipping the most recent month. This is the standard momentum measure, because the last month tends to reverse.</dd>
