@@ -1,301 +1,301 @@
 {
- "asof": "2026-12-18",
- "generated": "2026-12-20",
+ "asof": "2026-12-24",
+ "generated": "2026-12-27",
  "n_trials": 19,
  "post_mortem": {
-  "n": 230,
-  "total_R": 99.3,
-  "profit_factor": 1.87,
-  "top5pct_share_of_gross": 0.667,
+  "n": 225,
+  "total_R": 96.5,
+  "profit_factor": 1.88,
+  "top5pct_share_of_gross": 0.646,
   "by_setup": [
    {
     "setup": "A",
-    "n": 27,
-    "share": 0.117,
-    "win": 0.37,
-    "mean_R": 0.23,
-    "median_R": -0.37,
-    "total_R": 6.2,
-    "total_R_ex_top3": -7.5,
+    "n": 33,
+    "share": 0.147,
+    "win": 0.333,
+    "mean_R": 0.12,
+    "median_R": -0.55,
+    "total_R": 4.1,
+    "total_R_ex_top3": -10.1,
     "years_positive": 3,
     "years": 6,
     "by_year": {
      "2021": 0.0,
-     "2022": 5.6,
-     "2023": 7.4,
+     "2022": 5.9,
+     "2023": 7.2,
      "2024": 0.6,
-     "2025": -6.4,
-     "2026": -1.0
+     "2025": -8.5,
+     "2026": -1.2
     }
    },
    {
     "setup": "B",
-    "n": 54,
-    "share": 0.235,
-    "win": 0.259,
-    "mean_R": 0.72,
-    "median_R": -0.45,
-    "total_R": 38.9,
-    "total_R_ex_top3": -19.9,
+    "n": 50,
+    "share": 0.222,
+    "win": 0.28,
+    "mean_R": 0.93,
+    "median_R": -0.47,
+    "total_R": 46.4,
+    "total_R_ex_top3": -12.6,
     "years_positive": 2,
     "years": 6,
     "by_year": {
      "2021": 0.0,
-     "2022": -3.1,
-     "2023": -2.7,
+     "2022": -2.0,
+     "2023": -3.0,
      "2024": 0.1,
-     "2025": 48.5,
-     "2026": -3.7
+     "2025": 54.4,
+     "2026": -3.1
     }
    },
    {
     "setup": "C",
-    "n": 64,
-    "share": 0.278,
-    "win": 0.266,
-    "mean_R": 0.12,
-    "median_R": -0.32,
-    "total_R": 7.5,
-    "total_R_ex_top3": -11.6,
-    "years_positive": 4,
+    "n": 60,
+    "share": 0.267,
+    "win": 0.2,
+    "mean_R": -0.19,
+    "median_R": -0.4,
+    "total_R": -11.5,
+    "total_R_ex_top3": -20.4,
+    "years_positive": 1,
     "years": 6,
     "by_year": {
-     "2021": 7.1,
-     "2022": -4.4,
-     "2023": 3.1,
-     "2024": -0.9,
-     "2025": 0.3,
-     "2026": 2.3
+     "2021": -0.6,
+     "2022": -4.1,
+     "2023": -3.1,
+     "2024": -0.6,
+     "2025": -3.9,
+     "2026": 0.8
     }
    },
    {
     "setup": "Watch",
-    "n": 85,
-    "share": 0.37,
-    "win": 0.388,
-    "mean_R": 0.55,
-    "median_R": -0.49,
-    "total_R": 46.7,
-    "total_R_ex_top3": -2.0,
-    "years_positive": 2,
+    "n": 82,
+    "share": 0.364,
+    "win": 0.427,
+    "mean_R": 0.7,
+    "median_R": -0.38,
+    "total_R": 57.5,
+    "total_R_ex_top3": 8.9,
+    "years_positive": 4,
     "years": 6,
     "by_year": {
-     "2021": -0.3,
-     "2022": -1.1,
-     "2023": 44.8,
-     "2024": 7.6,
-     "2025": -2.5,
-     "2026": -1.8
+     "2021": 0.0,
+     "2022": -2.2,
+     "2023": 46.6,
+     "2024": 7.1,
+     "2025": 4.7,
+     "2026": 1.3
     }
    }
   ],
   "by_exit": [
    {
     "exit": "DISASTER_CLOSE",
-    "n": 26,
-    "mean_R": -1.23,
-    "total_R": -32.1
+    "n": 27,
+    "mean_R": -1.22,
+    "total_R": -33.0
    },
    {
     "exit": "GAP_THROUGH",
-    "n": 17,
-    "mean_R": -1.25,
-    "total_R": -21.3
+    "n": 13,
+    "mean_R": -1.18,
+    "total_R": -15.4
    },
    {
     "exit": "MA50_CLOSE",
-    "n": 187,
-    "mean_R": 0.82,
-    "total_R": 152.7
+    "n": 185,
+    "mean_R": 0.78,
+    "total_R": 144.8
    }
   ],
   "stop_profile": {
    "f_ext50": [
-    14.76,
-    10.24
+    12.99,
+    10.99
    ],
    "f_rvol": [
-    1.8,
-    1.84
+    1.81,
+    1.92
    ],
    "f_to_pivot": [
-    1.01,
-    -1.04
+    1.06,
+    -0.68
    ],
    "f_atrp": [
     2.92,
-    3.1
+    3.07
    ]
   },
-  "stop_leak_R": -53.4,
+  "stop_leak_R": -48.3,
   "carrier": "Watch",
-  "p_carrier_not_better": 0.3555
+  "p_carrier_not_better": 0.20195
  },
  "deflated_sharpe": {
-  "sharpe_annual": 0.84,
+  "sharpe_annual": 0.82,
   "days": 1254,
-  "skew": -0.02,
-  "kurtosis": 5.83,
-  "psr_vs_zero": 0.9694,
+  "skew": -0.05,
+  "kurtosis": 5.58,
+  "psr_vs_zero": 0.9652,
   "n_trials": 19,
   "table": [
    {
     "n": 1,
     "hurdle_annual": 0.0,
-    "dsr": 0.969,
+    "dsr": 0.965,
     "registry": false
    },
    {
     "n": 5,
     "hurdle_annual": 0.53,
-    "dsr": 0.752,
+    "dsr": 0.734,
     "registry": false
    },
    {
     "n": 10,
     "hurdle_annual": 0.71,
-    "dsr": 0.618,
+    "dsr": 0.596,
     "registry": false
    },
    {
     "n": 19,
     "hurdle_annual": 0.84,
-    "dsr": 0.499,
+    "dsr": 0.477,
     "registry": true
    },
    {
     "n": 20,
     "hurdle_annual": 0.85,
-    "dsr": 0.49,
+    "dsr": 0.468,
     "registry": false
    },
    {
     "n": 50,
     "hurdle_annual": 1.02,
-    "dsr": 0.345,
+    "dsr": 0.324,
     "registry": false
    },
    {
     "n": 100,
     "hurdle_annual": 1.13,
-    "dsr": 0.257,
+    "dsr": 0.239,
     "registry": false
    },
    {
     "n": 200,
     "hurdle_annual": 1.24,
-    "dsr": 0.188,
+    "dsr": 0.173,
     "registry": false
    }
   ],
-  "dsr": 0.499,
+  "dsr": 0.477,
   "first_n_below_95": 2,
-  "dsr_grid_dispersion": 0.945
+  "dsr_grid_dispersion": 0.931
  },
  "live": {
-  "n_live": 28,
-  "n_pre": 214,
-  "window_days": 120,
-  "n_pool": 209,
-  "live_total_R": -12.29,
-  "live_pf": 0.35,
-  "p_total_R_this_bad": 0.038,
-  "p_pf_this_bad": 0.071,
-  "p_total_R_this_bad_uncensored": 0.02,
+  "n_live": 30,
+  "n_pre": 207,
+  "window_days": 124,
+  "n_pool": 202,
+  "live_total_R": -13.38,
+  "live_pf": 0.33,
+  "p_total_R_this_bad": 0.032,
+  "p_pf_this_bad": 0.056,
+  "p_total_R_this_bad_uncensored": 0.015,
   "live_A": 4,
-  "expected_A": 3.4,
-  "p_this_few_A": 0.752,
+  "expected_A": 4.6,
+  "p_this_few_A": 0.496,
   "live_mix": {
    "A": 4,
    "B": 4,
-   "C": 9
+   "C": 10
   },
   "drift": [
    {
     "feature": "f_rs13",
     "label": "13-wk RS",
-    "ks": 0.139,
-    "p": 0.6862,
-    "backtest_median": 22.24,
-    "live_median": 18.82
+    "ks": 0.096,
+    "p": 0.952,
+    "backtest_median": 21.94,
+    "live_median": 21.73
    },
    {
     "feature": "f_atrp",
     "label": "ATR %",
-    "ks": 0.186,
-    "p": 0.2969,
-    "backtest_median": 2.82,
-    "live_median": 3.09
+    "ks": 0.164,
+    "p": 0.4058,
+    "backtest_median": 2.8,
+    "live_median": 2.98
    },
    {
     "feature": "f_rvol",
     "label": "Relative volume",
-    "ks": 0.173,
-    "p": 0.3778,
-    "backtest_median": 1.6,
+    "ks": 0.165,
+    "p": 0.3853,
+    "backtest_median": 1.59,
     "live_median": 1.52
    },
    {
     "feature": "f_ext50",
     "label": "% above MA50",
-    "ks": 0.127,
-    "p": 0.7601,
-    "backtest_median": 7.97,
+    "ks": 0.153,
+    "p": 0.5262,
+    "backtest_median": 8.28,
     "live_median": 9.07
    },
    {
     "feature": "f_ext150",
     "label": "% above MA150",
-    "ks": 0.094,
-    "p": 0.963,
-    "backtest_median": 20.31,
-    "live_median": 21.77
+    "ks": 0.072,
+    "p": 0.9975,
+    "backtest_median": 20.23,
+    "live_median": 20.64
    },
    {
     "feature": "f_ma_spread",
     "label": "MA50-MA150 spread",
-    "ks": 0.137,
-    "p": 0.6797,
-    "backtest_median": 10.84,
+    "ks": 0.107,
+    "p": 0.8956,
+    "backtest_median": 10.72,
     "live_median": 10.14
    },
    {
     "feature": "f_to_pivot",
     "label": "% to pivot",
-    "ks": 0.13,
-    "p": 0.7216,
-    "backtest_median": -0.38,
+    "ks": 0.14,
+    "p": 0.6232,
+    "backtest_median": -0.15,
     "live_median": 0.28
    },
    {
     "feature": "f_dv20",
     "label": "20d $ volume",
-    "ks": 0.253,
-    "p": 0.056,
-    "backtest_median": 302.35,
-    "live_median": 487.8
+    "ks": 0.263,
+    "p": 0.042,
+    "backtest_median": 303.6,
+    "live_median": 462.7
    },
    {
     "feature": "f_fip",
     "label": "FIP (13w)",
-    "ks": 0.275,
-    "p": 0.015,
+    "ks": 0.26,
+    "p": 0.022,
     "backtest_median": -0.14,
     "live_median": -0.08
    },
    {
     "feature": "f_fip252",
     "label": "FIP (1y)",
-    "ks": 0.213,
-    "p": 0.1459,
+    "ks": 0.222,
+    "p": 0.1069,
     "backtest_median": -0.08,
-    "live_median": -0.06
+    "live_median": -0.05
    },
    {
     "feature": "f_secrank",
     "label": "Sector rank",
-    "ks": 0.07,
-    "p": 0.8826,
+    "ks": 0.04,
+    "p": 0.977,
     "backtest_median": 3.0,
     "live_median": 3.0
    }
@@ -307,37 +307,37 @@
   "folds": [
    {
     "year": 2025,
-    "n_train": 128,
-    "n_test": 54,
-    "take_all_R": 39.9,
-    "ridge_R": 31.6,
-    "ridge_ic": -0.177,
-    "logit_R": 44.3,
-    "logit_ic": -0.034
+    "n_train": 130,
+    "n_test": 53,
+    "take_all_R": 46.7,
+    "ridge_R": -2.5,
+    "ridge_ic": -0.239,
+    "logit_R": -1.6,
+    "logit_ic": -0.17
    },
    {
     "year": 2026,
-    "n_train": 182,
-    "n_test": 42,
-    "take_all_R": -4.3,
-    "ridge_R": 0.4,
-    "ridge_ic": -0.038,
-    "logit_R": 0.4,
-    "logit_ic": -0.195
+    "n_train": 183,
+    "n_test": 36,
+    "take_all_R": -2.2,
+    "ridge_R": 4.1,
+    "ridge_ic": 0.096,
+    "logit_R": 3.2,
+    "logit_ic": -0.007
    }
   ],
-  "take_all_R": 35.6,
+  "take_all_R": 44.5,
   "models": {
    "ridge": {
-    "filtered_R": 32.0,
+    "filtered_R": 1.6,
     "folds_beating_take_all": 1,
-    "mean_ic": -0.107,
+    "mean_ic": -0.071,
     "passes_backtest_rule": false
    },
    "logit": {
-    "filtered_R": 44.7,
-    "folds_beating_take_all": 2,
-    "mean_ic": -0.115,
+    "filtered_R": 1.6,
+    "folds_beating_take_all": 1,
+    "mean_ic": -0.089,
     "passes_backtest_rule": false
    }
   },
@@ -349,14 +349,13 @@
   "status": "rejected - stays record-only"
  },
  "findings": [
-  "Setup Watch carries the system: 85 of 230 trades (37%) produce +46.7R of +99.3R. Without its 3 best trades it still makes -2.0R and it was positive in 2 of 6 years (bootstrap P(not better than the rest) = 0.355).",
-  "Setup A is 27 trades (12% of all entries) for +6.2R in total (-7.5R without its best 3). It occupies slots and risk budget for roughly zero edge; this is a hypothesis to test in the builder at portfolio level, not a rule change.",
-  "Setup C is 64 trades (28% of all entries) for +7.5R in total (-11.6R without its best 3). It occupies slots and risk budget for roughly zero edge; this is a hypothesis to test in the builder at portfolio level, not a rule change.",
-  "Disaster-stop and gap exits cost -53.4R. Those entries were stretched: 14.8% above MA50 vs 10.2% for normal exits, RVOL 1.80 vs 1.84.",
-  "Returns are tail-driven: the top 5% of trades supply 67% of gross profit. Any filter that skips entries has to be judged on R kept, not on hit rate.",
-  "Live window: 28 closed trades, -12.29R, PF 0.35. Drawing 28 backtest trades that could have closed inside a 120-day window gives a result this bad 4% of the time (PF this low: 7%): normal for a young book. Comparing against all backtest trades, long winners included, would say 2% and wrongly suggest something broke. Only 4 Setup A entries vs 3.4 expected (P = 0.75); the live book has mostly been fed the setups that earn ~0R in the backtest too.",
+  "Setup Watch carries the system: 82 of 225 trades (36%) produce +57.5R of +96.5R. Without its 3 best trades it still makes +8.9R and it was positive in 4 of 6 years (bootstrap P(not better than the rest) = 0.202).",
+  "Setup A is 33 trades (15% of all entries) for +4.1R in total (-10.1R without its best 3). It occupies slots and risk budget for roughly zero edge; this is a hypothesis to test in the builder at portfolio level, not a rule change.",
+  "Disaster-stop and gap exits cost -48.3R. Those entries were stretched: 13.0% above MA50 vs 11.0% for normal exits, RVOL 1.81 vs 1.92.",
+  "Returns are tail-driven: the top 5% of trades supply 65% of gross profit. Any filter that skips entries has to be judged on R kept, not on hit rate.",
+  "Live window: 30 closed trades, -13.38R, PF 0.33. Drawing 30 backtest trades that could have closed inside a 124-day window gives a result this bad 3% of the time (PF this low: 6%): normal for a young book. Comparing against all backtest trades, long winners included, would say 2% and wrongly suggest something broke. Only 4 Setup A entries vs 4.6 expected (P = 0.50); the live book has mostly been fed the setups that earn ~0R in the backtest too.",
   "Entry-feature drift vs backtest: none significant after Bonferroni (p < 0.0045). The machine is buying the same kind of stocks.",
-  "ML entry filter (keep top 50% by model score), purged annual walk-forward: take-all +35.6R vs ridge +32.0R (IC -0.107) and logistic +44.7R (IC -0.115). Status: rejected - stays record-only.",
-  "Deflated Sharpe: the 5-year curve's Sharpe 0.84 gives DSR 0.50 at the registry's 19 trials; it drops below 0.95 at about 2 independent trials. This is before the survivorship look-ahead the simulation page already measures, which lowers it further."
+  "ML entry filter (keep top 50% by model score), purged annual walk-forward: take-all +44.5R vs ridge +1.6R (IC -0.071) and logistic +1.6R (IC -0.089). Status: rejected - stays record-only.",
+  "Deflated Sharpe: the 5-year curve's Sharpe 0.82 gives DSR 0.48 at the registry's 19 trials; it drops below 0.95 at about 2 independent trials. This is before the survivorship look-ahead the simulation page already measures, which lowers it further."
  ]
 }
