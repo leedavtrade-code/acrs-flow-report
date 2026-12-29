@@ -1,50 +1,50 @@
 {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "held_since": "2026-11-30",
  "weights_now": {
-  "XLB": 0.1013,
-  "XLE": 0.0802,
-  "XLF": 0.1115,
-  "XLP": 0.1122,
+  "XLB": 0.1014,
+  "XLE": 0.0812,
+  "XLF": 0.1113,
+  "XLP": 0.112,
   "XLV": 0.1047
  },
  "target_if_rebalanced": {
-  "XLE": 0.0742,
-  "XLV": 0.102,
-  "XLP": 0.1093,
-  "XLRE": 0.1269,
-  "XLU": 0.1293
+  "XLE": 0.0741,
+  "XLV": 0.1021,
+  "XLP": 0.1096,
+  "XLRE": 0.1262,
+  "XLU": 0.1303
  },
  "summary": {
   "ACRS2": {
    "cagr": 0.0557,
    "vol": 0.088,
-   "sharpe": 0.4402,
+   "sharpe": 0.4407,
    "max_dd": -0.1481,
    "worst_year": -0.0709
   },
   "SPY": {
-   "cagr": 0.0804,
-   "vol": 0.1928,
-   "sharpe": 0.3979,
+   "cagr": 0.0803,
+   "vol": 0.1927,
+   "sharpe": 0.3972,
    "max_dd": -0.5519,
    "worst_year": -0.3679
   },
   "SPY at same vol (46% SPY + cash)": {
-   "cagr": 0.0499,
+   "cagr": 0.0498,
    "vol": 0.0861,
-   "sharpe": 0.3837,
+   "sharpe": 0.383,
    "max_dd": -0.29,
    "worst_year": -0.1758
   },
   "Equal-weight universe": {
-   "cagr": 0.0749,
+   "cagr": 0.0748,
    "vol": 0.1996,
-   "sharpe": 0.3653,
+   "sharpe": 0.3649,
    "max_dd": -0.5881,
    "worst_year": -0.4087
   }
  },
- "deflated_sharpe": 0.946,
+ "deflated_sharpe": 0.947,
  "n_trials": 64
 }
