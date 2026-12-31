@@ -15,6 +15,25 @@
    "XLE": 0.0805,
    "XLB": 0.1038,
    "XLF": 0.1126
+  },
+  "matches_current_code": true
+ },
+ {
+  "signal_date": "2026-12-31",
+  "recorded_at": "2026-12-31 23:38 UTC",
+  "picks": [
+   "XLE",
+   "XLV",
+   "XLP",
+   "XLRE",
+   "EWL"
+  ],
+  "weights": {
+   "XLE": 0.0747,
+   "XLV": 0.1039,
+   "XLP": 0.1102,
+   "XLRE": 0.1239,
+   "EWL": 0.1187
   }
  }
 ]
